@@ -1,43 +1,46 @@
 /* ================================================================== */
 /*  ZABORAN — CYBERSECURITY PORTFOLIO                                 */
 /*  File: style.css                                                   */
-/*  Toàn bộ chú thích trong file này viết bằng Tiếng Việt, giải thích  */
-/*  rõ mục đích từng khối CSS để sau này dễ bảo trì / mở rộng.         */
+/*  Toàn bộ chú thích viết bằng Tiếng Việt để dễ bảo trì & nâng cấp.  */
 /* ================================================================== */
 
 
 /* ================================================================== */
 /*  1. BIẾN MÀU & BIẾN DÙNG CHUNG (CSS CUSTOM PROPERTIES)              */
-/*  Khai báo tập trung tại đây để đổi màu/kích thước toàn trang chỉ    */
-/*  bằng cách sửa 1 chỗ duy nhất.                                      */
 /* ================================================================== */
 :root {
-    /* Nền & bề mặt */
-    --bg-color: #050505; /* Nền đen sâu toàn trang */
-    --card-bg: #0e0f12; /* Nền thẻ card "kính mờ" */
-    --card-bg-soft: rgba(14, 15, 18, 0.6); /* Biến thể nhạt hơn cho khung chờ */
-    --border-color: #22242a; /* Viền xám tối mặc định */
-    /* Màu LED phát sáng khi hover / nhấn mạnh */
+    /* Nền & bề mặt tối giản */
+    --bg-color: #050505;
+    --card-bg: #0e0f12;
+    --card-bg-soft: rgba(14, 15, 18, 0.72);
+    --border-color: #22242a;
+
+    /* Hiệu ứng LED trắng xám */
     --led-color: #e4e4e7;
     --led-glow-sm: 0 0 15px rgba(255, 255, 255, 0.15);
     --led-glow-lg: 0 0 25px rgba(255, 255, 255, 0.22);
+
     /* Màu chữ */
     --text-primary: #ffffff;
-    --text-secondary: #a1a1aa; /* Xám bạc - dùng cho mô tả */
-    --text-muted: #6b6e76; /* Xám đậm hơn - dùng cho nhãn phụ */
-    /* Màu trạng thái / điểm nhấn */
+    --text-secondary: #a1a1aa;
+    --text-muted: #6b6e76;
+
+    /* Điểm nhấn trạng thái */
     --accent-blue: #5aa9ff;
     --accent-green: #4ade80;
     --accent-amber: #ffbd2e;
     --accent-red: #ff5f56;
-    /* Bo góc dùng chung */
+
+    /* Bo góc */
     --radius-sm: 6px;
     --radius-md: 12px;
     --radius-lg: 20px;
+
     /* Font chữ */
     --font-mono: 'JetBrains Mono', 'Courier New', monospace;
     --font-sans: 'Inter', -apple-system, sans-serif;
-    /* Thời gian chuyển động dùng chung */
+
+    /* Tốc độ chuyển động */
     --transition-fast: 0.2s ease;
     --transition-mid: 0.35s ease;
 }
@@ -88,7 +91,7 @@ img {
     max-width: 100%;
 }
 
-/* Thanh cuộn tối giản, đồng bộ tông màu tối của trang */
+/* Thanh cuộn tối giản */
 ::-webkit-scrollbar {
     width: 8px;
 }
@@ -108,9 +111,7 @@ img {
 
 
 /* ================================================================== */
-/*  3. CANVAS NỀN HIỆU ỨNG MẠCH ĐIỆN TỬ (#circuit-bg)                  */
-/*  Canvas được JS (script.js) vẽ animation lên trên, CSS chỉ cần      */
-/*  ghim nó cố định phủ toàn màn hình và đẩy xuống lớp dưới cùng.      */
+/*  3. CANVAS NỀN MẠCH ĐIỆN TỬ LED (#circuit-bg)                       */
 /* ================================================================== */
 #circuit-bg {
     position: fixed;
@@ -118,24 +119,20 @@ img {
     left: 0;
     width: 100%;
     height: 100%;
-    z-index: -1; /* Luôn nằm dưới mọi nội dung khác */
+    z-index: -1;
     background-color: var(--bg-color);
-    pointer-events: none; /* Không chặn thao tác chuột của người dùng */
+    pointer-events: none;
 }
 
 
 /* ================================================================== */
-/*  4. XỬ LÝ HIỂN THỊ LOGO (assets/logo.png) DÙNG CHUNG CHO 3 VỊ TRÍ   */
-/*  Ảnh logo gốc có nền trắng + nét vẽ tối màu. Bộ lọc dưới đây sẽ:    */
-/*    - invert(1): đảo ngược màu sắc (nền trắng -> đen, nét tối -> trắng) */
-/*    - contrast(1.2): tăng tương phản cho nét logo sắc nét hơn        */
-/*    - mix-blend-mode: screen: hoà trộn với nền đen phía sau để phần  */
-/*      nền đen (sau khi invert) biến mất, chỉ còn lại nét trắng nổi   */
+/*  4. BỘ LỌC LOGO (assets/logo.png) CHO CẢ 3 VỊ TRÍ                   */
+/*  Đảo ngược nền trắng -> đen, nét đen -> trắng rồi hòa vào nền đen   */
 /* ================================================================== */
 .brand-logo,
 .hero-avatar img,
 #floating-logo img {
-    filter: invert(1) contrast(1.2);
+    filter: invert(1) contrast(1.25);
     mix-blend-mode: screen;
 }
 
@@ -150,7 +147,7 @@ img {
     z-index: 999;
     width: 54px;
     height: 54px;
-    border-radius: 50%; /* Bo tròn hoàn toàn kiểu huy hiệu */
+    border-radius: 50%;
     background: var(--card-bg-soft);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
@@ -167,7 +164,6 @@ img {
         object-fit: contain;
     }
 
-    /* Hover: phóng to nhẹ + phát sáng viền LED trắng xám */
     #floating-logo:hover {
         transform: scale(1.08);
         border-color: var(--led-color);
@@ -187,18 +183,18 @@ img {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 18px 60px;
-    background: rgba(5, 5, 5, 0.75);
+    padding: 18px 48px;
+    background: rgba(5, 5, 5, 0.8);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border-color);
 }
 
-/* Thương hiệu (logo + tên) bên trái navbar */
 .brand {
     display: flex;
     align-items: center;
     gap: 10px;
+    flex-shrink: 0;
 }
 
 .brand-logo {
@@ -215,11 +211,10 @@ img {
     color: var(--text-primary);
 }
 
-/* Danh sách link điều hướng bên phải */
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 36px;
+    gap: 32px;
 }
 
 .nav-link {
@@ -228,10 +223,10 @@ img {
     font-size: 0.85rem;
     color: var(--text-secondary);
     padding-bottom: 4px;
+    white-space: nowrap;
     transition: color var(--transition-fast);
 }
 
-    /* Gạch chân trượt vào khi hover / đang active */
     .nav-link::after {
         content: '';
         position: absolute;
@@ -255,16 +250,18 @@ img {
 
 
 /* ================================================================== */
-/*  7. BỐ CỤC CHUNG & CHUYỂN SECTION (page-section)                    */
+/*  7. BỐ CỤC CHUNG & CHUYỂN SECTION (SPA)                             */
+/*  Giới hạn max-width 1140px giúp giao diện cân đối trên màn hình lớn */
 /* ================================================================== */
 .main-content {
-    padding: 130px 60px 60px;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 126px 40px 60px;
     min-height: 100vh;
     position: relative;
     z-index: 1;
 }
 
-/* Mặc định ẩn hết, chỉ section có class "active" mới hiển thị */
 .page-section {
     display: none;
 }
@@ -286,7 +283,6 @@ img {
     }
 }
 
-/* Nút quay lại Home, dùng chung cho 3 section con */
 .back-btn {
     display: inline-flex;
     align-items: center;
@@ -294,7 +290,7 @@ img {
     font-family: var(--font-mono);
     font-size: 0.85rem;
     color: var(--text-secondary);
-    margin-bottom: 30px;
+    margin-bottom: 28px;
     transition: color var(--transition-fast);
 }
 
@@ -302,7 +298,6 @@ img {
         color: var(--text-primary);
     }
 
-/* Tiêu đề lớn của mỗi section (Projects / Roadmap / Contact) */
 .section-title {
     display: flex;
     align-items: center;
@@ -310,22 +305,23 @@ img {
     font-family: var(--font-mono);
     font-size: 1.9rem;
     color: var(--text-primary);
-    margin-bottom: 40px;
+    margin-bottom: 34px;
 }
 
     .section-title i {
         color: var(--led-color);
     }
 
-/* Tiêu đề phụ bên trong mỗi section (vd: Featured Projects & Labs) */
 .subsection-title {
     display: flex;
     align-items: center;
     gap: 10px;
     font-family: var(--font-mono);
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     color: var(--text-primary);
-    margin: 50px 0 20px;
+    margin: 44px 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
 }
 
     .subsection-title i {
@@ -334,20 +330,19 @@ img {
 
 
 /* ================================================================== */
-/*  8. HOME — KHỐI 1: HERO & GIỚI THIỆU BẢN THÂN                      */
+/*  8. HOME — KHỐI HERO                                                */
 /* ================================================================== */
 .hero {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 60px;
-    flex-wrap: wrap;
-    padding-bottom: 40px;
+    gap: 48px;
+    padding-bottom: 24px;
 }
 
 .hero-text {
-    flex: 1 1 560px;
-    max-width: 640px;
+    flex: 1 1 auto;
+    max-width: 680px;
 }
 
 .hero-greeting {
@@ -357,12 +352,12 @@ img {
     font-family: var(--font-mono);
     font-size: 0.95rem;
     color: var(--text-muted);
-    margin-bottom: 14px;
+    margin-bottom: 12px;
 }
 
 .hero-alias {
     font-family: var(--font-mono);
-    font-size: clamp(2.6rem, 5vw, 4.2rem);
+    font-size: clamp(2.6rem, 5vw, 4.1rem);
     font-weight: 700;
     letter-spacing: -0.02em;
     color: var(--text-primary);
@@ -376,20 +371,19 @@ img {
     gap: 8px;
     color: var(--text-secondary);
     font-size: 1rem;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
 }
 
     .hero-realname .dot {
         opacity: 0.5;
     }
 
-/* Dòng hiệu ứng gõ chữ (JS thay đổi nội dung bên trong #typing-role) */
 .hero-role {
     font-family: var(--font-mono);
     font-size: 1.15rem;
     color: var(--accent-blue);
-    margin-bottom: 20px;
-    min-height: 1.6em; /* Giữ chỗ cố định để không bị giật layout khi JS gõ chữ */
+    margin-bottom: 18px;
+    min-height: 1.6em;
 }
 
     .hero-role .cursor {
@@ -408,14 +402,22 @@ img {
     }
 }
 
+/* Sửa lỗi tách 3 cột: text nằm trong 1 thẻ <span> nên luôn đọc liền mạch */
 .hero-education {
     display: flex;
     align-items: flex-start;
     gap: 10px;
     color: var(--text-secondary);
-    font-size: 0.95rem;
+    font-size: 0.98rem;
+    line-height: 1.6;
     margin-bottom: 20px;
 }
+
+    .hero-education i {
+        margin-top: 4px;
+        color: var(--led-color);
+        flex-shrink: 0;
+    }
 
     .hero-education strong {
         color: var(--text-primary);
@@ -429,10 +431,8 @@ img {
     gap: 10px;
     color: var(--text-secondary);
     font-size: 0.9rem;
-    margin-bottom: 24px;
 }
 
-/* Nhãn badge định hướng (Blue Team / DFIR / SOC Analyst...) */
 .badge {
     font-family: var(--font-mono);
     font-size: 0.78rem;
@@ -454,34 +454,7 @@ img {
     background: rgba(74, 222, 128, 0.08);
 }
 
-/* Danh sách chip kỹ năng cốt lõi */
-.hero-skills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.skill-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 16px;
-    font-family: var(--font-mono);
-    font-size: 0.82rem;
-    color: var(--text-secondary);
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-sm);
-    transition: border-color var(--transition-fast), box-shadow var(--transition-fast), color var(--transition-fast);
-}
-
-    .skill-chip:hover {
-        color: var(--text-primary);
-        border-color: var(--led-color);
-        box-shadow: var(--led-glow-sm);
-    }
-
-/* Khung logo tròn bên phải Hero */
+/* Logo tròn bên phải Hero */
 .hero-visual {
     flex: 0 0 auto;
     display: flex;
@@ -489,15 +462,15 @@ img {
 }
 
 .hero-avatar {
-    width: 220px;
-    height: 220px;
+    width: 230px;
+    height: 230px;
     border-radius: 50%;
     border: 1px solid var(--border-color);
     background: var(--card-bg);
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 0 25px rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 28px rgba(255, 255, 255, 0.08);
     transition: box-shadow var(--transition-mid), border-color var(--transition-mid);
 }
 
@@ -507,49 +480,182 @@ img {
     }
 
     .hero-avatar img {
-        width: 165px;
-        height: 165px;
+        width: 170px;
+        height: 170px;
         object-fit: contain;
     }
 
 
 /* ================================================================== */
-/*  9. KHUNG BAO & TIÊU ĐỀ CHUNG CHO 3 KHỐI CÒN LẠI TRÊN TRANG HOME    */
-/*  (01 FOCUS AREAS / 02 TOOLS & TECHNICAL SKILLS / 03 EXPLORE SECTIONS)*/
+/*  9. TIÊU ĐỀ CHUNG CHO CÁC KHỐI TRÊN TRANG HOME                      */
 /* ================================================================== */
 .home-section {
-    margin-top: 100px;
+    margin-top: 84px;
 }
 
 .home-block-title {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
     font-family: var(--font-mono);
-    font-size: 1.3rem;
+    font-size: 1.25rem;
     letter-spacing: 0.04em;
     color: var(--text-primary);
-    margin-bottom: 30px;
-    padding-bottom: 16px;
+    margin-bottom: 26px;
+    padding-bottom: 14px;
     border-bottom: 1px solid var(--border-color);
 }
 
-/* Số thứ tự khối (01 / 02 / 03) - màu xám bạc nổi bật, tách biệt với tiêu đề */
 .block-number {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     font-weight: 700;
     color: #c7c7cf;
-    letter-spacing: 0;
 }
 
 
 /* ================================================================== */
-/*  10. KHỐI 2 — "01 FOCUS AREAS": LƯỚI 6 THẺ EXHIBIT-01 ĐẾN 06        */
+/*  10. HOME — KHỐI 01: PERSONAL PROFILE (HỒ SƠ CÁ NHÂN CHO CV)       */
+/* ================================================================== */
+.profile-card {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 28px;
+    background: var(--card-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 28px;
+    transition: border-color var(--transition-mid), box-shadow var(--transition-mid);
+}
+
+    .profile-card:hover {
+        border-color: rgba(228, 228, 231, 0.45);
+        box-shadow: var(--led-glow-sm);
+    }
+
+.profile-meta-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.profile-row {
+    display: grid;
+    grid-template-columns: 145px 1fr;
+    gap: 12px;
+    align-items: baseline;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+    .profile-row:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+.profile-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+    .profile-label i {
+        color: var(--text-secondary);
+        width: 14px;
+        text-align: center;
+    }
+
+.profile-value {
+    font-size: 0.92rem;
+    color: var(--text-primary);
+}
+
+.profile-summary {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    padding-left: 24px;
+    border-left: 1px solid var(--border-color);
+}
+
+.profile-summary-item h4 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+}
+
+    .profile-summary-item h4 i {
+        color: var(--accent-blue);
+        font-size: 0.85rem;
+    }
+
+/* Danh sách các môn/nền tảng học thuật trong thẻ Personal Profile */
+.profile-foundation-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+    .profile-foundation-list li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+    }
+
+        .profile-foundation-list li i {
+            color: var(--accent-blue);
+            font-size: 0.78rem;
+            flex-shrink: 0;
+        }
+
+.profile-quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 4px;
+}
+
+.profile-action-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.02);
+    transition: color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+    .profile-action-link:hover {
+        color: var(--text-primary);
+        border-color: var(--led-color);
+        box-shadow: var(--led-glow-sm);
+    }
+
+
+/* ================================================================== */
+/*  11. HOME — KHỐI 02: FOCUS AREAS (6 THẺ EXHIBIT)                   */
 /* ================================================================== */
 .exhibit-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
+    gap: 20px;
 }
 
 .exhibit-card {
@@ -569,7 +675,6 @@ img {
         transform: translateY(-4px);
     }
 
-/* Nhãn mã hồ sơ EXHIBIT-01...06 ở góc trên mỗi thẻ */
 .exhibit-tag {
     position: absolute;
     top: 14px;
@@ -601,97 +706,71 @@ img {
 
 
 /* ================================================================== */
-/*  11. KHỐI 3 — "02 TOOLS & TECHNICAL SKILLS"                        */
-/*  Chia 2 cột song song: Programming & Scripting | Forensics/OS/Tools */
-/*  Lưu ý kỹ thuật: dùng CSS Grid trên .tools-skills-block, sau đó gán */
-/*  từng cặp (tiêu đề nhóm + lưới chip) vào đúng cột bằng nth-of-type  */
-/*  để KHÔNG phải sửa lại cấu trúc HTML đã có.                        */
+/*  12. HOME — KHỐI 03: PROGRAMMING LANGUAGES (XẾP HÀNG DỌC)           */
+/*  Hiển thị 1 cột dọc duy nhất cho C++, Python, Bash để dễ lướt       */
 /* ================================================================== */
-.tools-skills-block {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto auto;
-    column-gap: 50px;
-    row-gap: 16px;
-}
-
-    /* Tiêu đề "02 TOOLS..." nằm tràn hết 2 cột */
-    .tools-skills-block > .home-block-title {
-        grid-column: 1 / -1;
-    }
-
-    /* Nhóm 1 (Programming & Scripting Languages) -> cột trái */
-    .tools-skills-block h3.tools-group-title:nth-of-type(1) {
-        grid-column: 1;
-        grid-row: 2;
-    }
-
-    .tools-skills-block div.tools-grid:nth-of-type(1) {
-        grid-column: 1;
-        grid-row: 3;
-    }
-
-    /* Nhóm 2 (Forensics, OS & Security Tools) -> cột phải */
-    .tools-skills-block h3.tools-group-title:nth-of-type(2) {
-        grid-column: 2;
-        grid-row: 2;
-    }
-
-    .tools-skills-block div.tools-grid:nth-of-type(2) {
-        grid-column: 2;
-        grid-row: 3;
-    }
-
-.tools-group-title {
-    font-family: var(--font-mono);
-    font-size: 1rem;
-    color: var(--text-primary);
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--border-color);
-}
-
-.tools-grid {
+.languages-vertical-list {
     display: flex;
-    flex-wrap: wrap;
-    align-content: flex-start;
-    gap: 12px;
+    flex-direction: column;
+    gap: 14px;
 }
 
-.tool-chip {
-    display: inline-flex;
+.language-row {
+    display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 10px 16px;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 18px 24px;
     background: var(--card-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     border: 1px solid var(--border-color);
-    border-radius: var(--radius-sm);
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-    transition: border-color var(--transition-fast), box-shadow var(--transition-fast), color var(--transition-fast);
+    border-radius: var(--radius-md);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
 }
 
-    .tool-chip:hover {
-        color: var(--text-primary);
+    .language-row:hover {
         border-color: var(--led-color);
         box-shadow: var(--led-glow-sm);
+        transform: translateX(4px);
     }
 
-.tool-note {
-    color: var(--text-muted);
-    font-size: 0.75rem;
+.language-badge {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 150px;
+    flex-shrink: 0;
+}
+
+    .language-badge i {
+        font-size: 1.2rem;
+        color: var(--led-color);
+        width: 24px;
+        text-align: center;
+    }
+
+.language-name {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.language-desc {
+    flex: 1;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
 }
 
 
 /* ================================================================== */
-/*  12. KHỐI 4 — "03 EXPLORE SECTIONS": 3 THẺ PREVIEW DẪN NHANH        */
-/*  (Dùng chung layout preview-card này cho cả Projects / Roadmap /    */
-/*   Contact ở trang Home)                                             */
+/*  13. HOME — KHỐI 04: EXPLORE SECTIONS (3 THẺ PREVIEW)               */
 /* ================================================================== */
 .preview-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
+    gap: 20px;
 }
 
 .preview-card {
@@ -746,16 +825,17 @@ img {
 
     .preview-stats strong {
         display: block;
-        font-size: 1.2rem;
+        font-size: 1.15rem;
         color: var(--text-primary);
     }
 
 .preview-list {
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 8px;
     font-size: 0.85rem;
     color: var(--text-secondary);
+    margin-bottom: 10px;
 }
 
     .preview-list i {
@@ -764,37 +844,12 @@ img {
         font-size: 0.75rem;
     }
 
-/* Thanh tiến độ thu nhỏ ở thẻ Roadmap & Development */
-.mini-progress-label {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.72rem;
-    color: var(--text-muted);
-    margin-bottom: 6px;
-}
-
-.mini-progress-bar {
-    width: 100%;
-    height: 4px;
-    background: var(--border-color);
-    border-radius: 2px;
-    overflow: hidden;
-    margin-bottom: 10px;
-}
-
-.mini-progress-fill {
-    width: 35%;
-    height: 100%;
-    background: var(--led-color);
-    box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
-}
-
 .preview-desc {
-    font-size: 0.85rem;
-    color: var(--text-secondary);
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    line-height: 1.5;
 }
 
-/* Trạng thái + nút copy email nhanh ở thẻ Contact & Connect */
 .status-badge {
     display: flex;
     align-items: center;
@@ -811,6 +866,7 @@ img {
     background: var(--accent-green);
     box-shadow: 0 0 8px rgba(74, 222, 128, 0.7);
     animation: statusPulse 2s ease-in-out infinite;
+    flex-shrink: 0;
 }
 
 @keyframes statusPulse {
@@ -859,7 +915,7 @@ img {
     font-family: var(--font-mono);
     font-size: 0.78rem;
     color: var(--text-secondary);
-    transition: color var(--transition-fast), gap var(--transition-fast);
+    transition: color var(--transition-fast);
 }
 
 .preview-card:hover .preview-link {
@@ -868,38 +924,8 @@ img {
 
 
 /* ================================================================== */
-/*  13. SECTION PROJECTS & ACHIEVEMENTS                                */
+/*  14. SECTION 2: PROJECTS & ACHIEVEMENTS                             */
 /* ================================================================== */
-.filter-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 30px;
-}
-
-.filter-btn {
-    padding: 8px 20px;
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-    background: transparent;
-    border: 1px solid var(--border-color);
-    border-radius: 999px;
-    transition: border-color var(--transition-fast), box-shadow var(--transition-fast), color var(--transition-fast), background var(--transition-fast);
-}
-
-    .filter-btn:hover {
-        color: var(--text-primary);
-        border-color: var(--led-color);
-    }
-
-    .filter-btn.active {
-        color: var(--text-primary);
-        background: var(--card-bg);
-        border-color: var(--led-color);
-        box-shadow: var(--led-glow-sm);
-    }
-
 .projects-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -907,6 +933,8 @@ img {
 }
 
 .project-card {
+    display: flex;
+    flex-direction: column;
     background: var(--card-bg);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
@@ -922,10 +950,27 @@ img {
         transform: translateY(-4px);
     }
 
-.project-icon {
-    font-size: 1.6rem;
-    color: var(--led-color);
+.project-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     margin-bottom: 16px;
+}
+
+.project-icon {
+    font-size: 1.5rem;
+    color: var(--led-color);
+}
+
+.project-kind {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
 }
 
 .project-card h4 {
@@ -945,6 +990,7 @@ img {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+    margin-bottom: 18px;
 }
 
 .tag {
@@ -957,7 +1003,27 @@ img {
     color: var(--text-secondary);
 }
 
-/* ----- Khung chờ dùng chung cho mục Chứng chỉ & Nhật ký học tập ----- */
+.project-footer {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-color);
+}
+
+.card-github-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    transition: color var(--transition-fast);
+}
+
+    .card-github-link:hover {
+        color: var(--text-primary);
+    }
+
+/* Khung chờ khi chưa có Chứng chỉ / Write-up / Learning Notes */
 .empty-placeholder-box {
     display: flex;
     flex-direction: column;
@@ -965,7 +1031,7 @@ img {
     justify-content: center;
     gap: 14px;
     text-align: center;
-    padding: 56px 24px;
+    padding: 52px 24px;
     border: 1px dashed var(--border-color);
     border-radius: var(--radius-md);
     background: rgba(255, 255, 255, 0.015);
@@ -978,25 +1044,28 @@ img {
 }
 
 .empty-placeholder-box p {
-    max-width: 420px;
+    max-width: 460px;
     font-size: 0.9rem;
     line-height: 1.6;
 }
 
-/* ----- Thẻ chứng chỉ (dự phòng cho mẫu comment trong HTML, khi được mở ra sẽ dùng style này) ----- */
+/* Lưới & thẻ Chứng chỉ / Thành tựu (dùng khi mở comment trong HTML) */
 .cert-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 20px;
 }
 
 .cert-card {
     position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
     background: var(--card-bg);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-md);
-    padding: 30px 20px;
+    padding: 34px 22px 24px;
     transition: border-color var(--transition-mid), box-shadow var(--transition-mid);
 }
 
@@ -1038,7 +1107,14 @@ img {
 .cert-card h4 {
     font-size: 1rem;
     color: var(--text-primary);
-    margin-bottom: 8px;
+    margin-bottom: 6px;
+}
+
+.cert-issuer {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent-blue);
+    margin-bottom: 10px;
 }
 
 .cert-card p {
@@ -1046,165 +1122,169 @@ img {
     color: var(--text-secondary);
 }
 
-
-/* ================================================================== */
-/*  14. SECTION ROADMAP & DEVELOPMENT                                  */
-/* ================================================================== */
-
-/* ----- Phần A: Career Orientation - Timeline dọc ----- */
-.timeline {
-    position: relative;
-    margin-top: 20px;
-    padding-left: 36px;
-}
-
-    /* Đường kẻ dọc xuyên suốt timeline */
-    .timeline::before {
-        content: '';
-        position: absolute;
-        left: 6px;
-        top: 6px;
-        bottom: 6px;
-        width: 2px;
-        background: var(--border-color);
-    }
-
-.timeline-item {
-    position: relative;
-    margin-bottom: 34px;
-}
-
-    .timeline-item:last-child {
-        margin-bottom: 0;
-    }
-
-/* Đèn LED đánh dấu mốc thời gian, dùng chung class .led-glow để phát sáng liên tục */
-.timeline-dot {
-    position: absolute;
-    left: -36px;
-    top: 6px;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-}
-
-.timeline-content {
-    background: var(--card-bg);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    padding: 22px 24px;
-    transition: border-color var(--transition-mid);
-}
-
-    .timeline-content:hover {
-        border-color: var(--led-color);
-    }
-
-.timeline-phase {
-    display: block;
+.cert-link {
+    margin-top: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     font-family: var(--font-mono);
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--text-muted);
-    margin-bottom: 8px;
+    font-size: 0.78rem;
+    color: var(--led-color);
+    border-bottom: 1px dotted var(--border-color);
+    padding-bottom: 2px;
 }
 
-.timeline-content h4 {
-    font-size: 1.1rem;
-    color: var(--text-primary);
-    margin-bottom: 4px;
-}
-
-.timeline-sub {
-    font-size: 0.85rem;
-    color: var(--accent-blue);
-    margin-bottom: 10px;
-}
-
-.timeline-content p:not(.timeline-sub) {
-    font-size: 0.9rem;
-    line-height: 1.6;
-    color: var(--text-secondary);
-}
-
-/* ----- Class dùng chung: hiệu ứng đèn LED phát sáng liên tục (không cần hover) ----- */
-.led-glow {
-    background: var(--led-color);
-    box-shadow: 0 0 10px rgba(255, 255, 255, 0.45), 0 0 20px rgba(255, 255, 255, 0.2);
-    animation: ledPulse 2.6s ease-in-out infinite;
-}
-
-@keyframes ledPulse {
-    0%, 100% {
-        box-shadow: 0 0 8px rgba(255, 255, 255, 0.35), 0 0 14px rgba(255, 255, 255, 0.15);
+    .cert-link:hover {
+        border-bottom-color: var(--led-color);
     }
 
-    50% {
-        box-shadow: 0 0 14px rgba(255, 255, 255, 0.6), 0 0 26px rgba(255, 255, 255, 0.3);
-    }
-}
 
-/* ----- Phần B: Learning Log & Research Notes ----- */
-.learning-log {
+/* ================================================================== */
+/*  15. SECTION 3: ROADMAP & DEVELOPMENT (WRITE-UP & LEARNING LOG)     */
+/*  Mỗi mục khi nhấp vào sẽ mở danh sách link GitHub bên dưới          */
+/* ================================================================== */
+.roadmap-list {
     display: flex;
     flex-direction: column;
     gap: 16px;
 }
 
-.log-entry {
+.roadmap-item {
     background: var(--card-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-md);
-    padding: 22px 24px;
+    overflow: hidden;
     transition: border-color var(--transition-mid), box-shadow var(--transition-mid);
 }
 
-    .log-entry:hover {
+    .roadmap-item:hover,
+    .roadmap-item.open {
         border-color: var(--led-color);
         box-shadow: var(--led-glow-sm);
     }
 
-.log-date {
+.roadmap-trigger {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 24px;
+    color: inherit;
+}
+
+.roadmap-item-main {
+    flex: 1;
+}
+
+.roadmap-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.roadmap-tag {
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: var(--accent-blue);
+    border: 1px solid rgba(90, 169, 255, 0.35);
+    background: rgba(90, 169, 255, 0.08);
+}
+
+.roadmap-date {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
     color: var(--text-muted);
 }
 
-.log-title {
+.roadmap-item-main h4 {
     font-size: 1.05rem;
     color: var(--text-primary);
-    margin: 8px 0;
+    margin-bottom: 6px;
 }
 
-.log-summary {
-    font-size: 0.9rem;
-    line-height: 1.6;
+.roadmap-summary {
+    font-size: 0.88rem;
+    line-height: 1.55;
     color: var(--text-secondary);
-    margin-bottom: 14px;
 }
 
-.log-link {
+.roadmap-toggle-hint {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
+    flex-shrink: 0;
     font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: var(--led-color);
-    transition: opacity var(--transition-fast);
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    padding: 8px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    transition: color var(--transition-fast), border-color var(--transition-fast);
 }
 
-    .log-link:hover {
-        opacity: 0.75;
+.roadmap-trigger:hover .roadmap-toggle-hint,
+.roadmap-item.open .roadmap-toggle-hint {
+    color: var(--text-primary);
+    border-color: var(--led-color);
+}
+
+.chevron-icon {
+    transition: transform var(--transition-fast);
+}
+
+.roadmap-item.open .chevron-icon {
+    transform: rotate(180deg);
+}
+
+/* Khu vực link GitHub xổ xuống khi click */
+.roadmap-links {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 24px 20px;
+    border-top: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.roadmap-item.open .roadmap-links {
+    display: flex;
+}
+
+.github-resource-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    background: var(--bg-color);
+    transition: color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+    .github-resource-link:hover {
+        color: var(--text-primary);
+        border-color: var(--led-color);
+        box-shadow: var(--led-glow-sm);
+    }
+
+    .github-resource-link span {
+        flex: 1;
     }
 
 
 /* ================================================================== */
-/*  15. SECTION CONTACT & CONNECT                                      */
+/*  16. SECTION 4: CONTACT & CONNECT                                   */
 /* ================================================================== */
 .contact-wrapper {
     display: grid;
@@ -1213,7 +1293,6 @@ img {
     align-items: start;
 }
 
-/* ----- Terminal Contact Card ----- */
 .terminal-card {
     background: var(--card-bg);
     backdrop-filter: blur(8px);
@@ -1282,12 +1361,13 @@ img {
     font-weight: 600;
 }
 
-.terminal-value {
+.terminal-value,
+.terminal-link {
     color: var(--text-secondary);
+    word-break: break-word;
 }
 
 .terminal-link {
-    color: var(--text-secondary);
     text-decoration: underline dotted;
     transition: color var(--transition-fast);
 }
@@ -1303,7 +1383,6 @@ img {
     color: var(--accent-green);
 }
 
-/* ----- Quick Message Box (Form FormSubmit) ----- */
 .message-box {
     background: var(--card-bg);
     backdrop-filter: blur(8px);
@@ -1328,7 +1407,6 @@ img {
     margin-bottom: 22px;
 }
 
-/* Mỗi nhãn + ô nhập xếp dọc, thẳng hàng với nhau */
 .form-group {
     display: flex;
     flex-direction: column;
@@ -1367,7 +1445,6 @@ img {
             color: var(--text-muted);
         }
 
-        /* Phát sáng viền trắng khi người dùng focus vào ô nhập */
         .form-group input:focus,
         .form-group textarea:focus {
             outline: none;
@@ -1375,7 +1452,6 @@ img {
             box-shadow: var(--led-glow-sm);
         }
 
-/* Nút gửi - phong cách LED tối giản, đảo màu khi hover để nhấn mạnh hành động */
 .btn-primary {
     display: inline-flex;
     align-items: center;
@@ -1398,7 +1474,7 @@ img {
 
 
 /* ================================================================== */
-/*  16. FOOTER                                                         */
+/*  17. FOOTER & TOAST                                                 */
 /* ================================================================== */
 .footer {
     text-align: center;
@@ -1419,11 +1495,6 @@ img {
     font-size: 0.78rem;
 }
 
-
-/* ================================================================== */
-/*  17. TOAST THÔNG BÁO (COPY EMAIL THÀNH CÔNG)                        */
-/*  Đặt ở góc dưới BÊN TRÁI để không đè lên #floating-logo (bên phải)  */
-/* ================================================================== */
 .toast {
     position: fixed;
     bottom: 24px;
@@ -1459,47 +1530,47 @@ img {
 
 /* ================================================================== */
 /*  18. RESPONSIVE — TABLET (<=1024px)                                 */
-/*  Chuyển các lưới 3 cột -> 2 cột, gộp 2 cột Contact -> 1 cột          */
 /* ================================================================== */
 @media (max-width: 1024px) {
     .navbar {
-        padding: 16px 32px;
+        padding: 16px 28px;
+    }
+
+    .nav-links {
+        gap: 20px;
     }
 
     .main-content {
-        padding: 110px 32px 50px;
+        padding: 112px 28px 50px;
     }
 
     .hero {
-        justify-content: center;
+        flex-direction: column-reverse;
         text-align: center;
+        gap: 32px;
     }
 
-    .hero-focus,
-    .hero-skills {
+    .hero-greeting,
+    .hero-realname,
+    .hero-education,
+    .hero-focus {
         justify-content: center;
+    }
+
+    .profile-card {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-summary {
+        padding-left: 0;
+        padding-top: 20px;
+        border-left: none;
+        border-top: 1px solid var(--border-color);
     }
 
     .exhibit-grid,
     .preview-grid {
         grid-template-columns: repeat(2, 1fr);
-    }
-
-    /* Bỏ layout grid 2 cột của khối Tools, cho 2 nhóm xếp chồng tự nhiên */
-    .tools-skills-block {
-        display: block;
-    }
-
-        .tools-skills-block h3.tools-group-title:nth-of-type(1) {
-            margin-top: 0;
-        }
-
-        .tools-skills-block h3.tools-group-title {
-            margin-top: 28px;
-        }
-
-    .tools-grid {
-        margin-top: 14px;
     }
 
     .contact-wrapper {
@@ -1510,42 +1581,71 @@ img {
 
 /* ================================================================== */
 /*  19. RESPONSIVE — MOBILE (<=640px)                                  */
-/*  Toàn bộ lưới về 1 cột, thu nhỏ các thành phần nổi, giảm khoảng cách*/
+/*  Xếp Navbar gọn 2 tầng & cho phép xuống dòng để chống tràn ngang    */
 /* ================================================================== */
 @media (max-width: 640px) {
     .navbar {
-        padding: 14px 20px;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 16px;
     }
 
     .nav-links {
-        gap: 18px;
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 14px;
     }
 
     .nav-link {
-        font-size: 0.75rem;
+        font-size: 0.74rem;
     }
 
     .main-content {
-        padding: 100px 20px 40px;
+        padding: 132px 18px 40px;
     }
 
     .home-section {
-        margin-top: 60px;
+        margin-top: 56px;
     }
 
     .hero-alias {
-        font-size: 2.6rem;
+        font-size: 2.5rem;
     }
 
     .hero-avatar {
-        width: 160px;
-        height: 160px;
+        width: 165px;
+        height: 165px;
     }
 
         .hero-avatar img {
             width: 120px;
             height: 120px;
         }
+
+    .profile-card {
+        padding: 20px;
+    }
+
+    .profile-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .language-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 16px 18px;
+    }
+
+    .roadmap-trigger {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 18px;
+    }
 
     .exhibit-grid,
     .preview-grid,
@@ -1555,7 +1655,7 @@ img {
     }
 
     .section-title {
-        font-size: 1.5rem;
+        font-size: 1.45rem;
     }
 
     #floating-logo {

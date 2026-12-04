@@ -3,157 +3,129 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="ZaborAn - Cybersecurity Portfolio | Blue Team & Digital Forensics | SOC Analyst & DFIR">
+    <meta name="description" content="ZaborAn (Le Dinh Thuc) - Cybersecurity Portfolio | Blue Team & Digital Forensics | SOC Analyst & DFIR">
     <title>ZaborAn | Cybersecurity Portfolio</title>
 
     <!-- ============================================================ -->
+    <!-- ICON TAB TRÌNH DUYỆT (FAVICON): Dùng logo ZaborAn            -->
+    <!-- ============================================================ -->
+    <link rel="icon" type="image/png" href="assets/logo.png">
+
+    <!-- ============================================================ -->
     <!-- LIÊN KẾT FILE CSS BÊN NGOÀI                                   -->
-    <!-- Chứa toàn bộ style cho trang web (layout, màu sắc, hiệu ứng)  -->
-    <!-- LƯU Ý: Các class mới trong file này (brand-logo, exhibit-*,  -->
-    <!-- tool-chip, empty-placeholder-box, log-entry, ...) cần được   -->
-    <!-- bổ sung style tương ứng trong style.css thì mới hiển thị đẹp -->
+    <!-- Chứa toàn bộ giao diện, màu sắc tối giản và hiệu ứng LED     -->
     <!-- ============================================================ -->
     <link rel="stylesheet" href="style.css">
 
     <!-- ============================================================ -->
     <!-- GOOGLE FONTS                                                  -->
-    <!-- JetBrains Mono: dùng cho tiêu đề, thông số kỹ thuật, code     -->
-    <!-- Inter: dùng cho văn bản thường, dễ đọc                        -->
+    <!-- JetBrains Mono: dùng cho tiêu đề, nhãn kỹ thuật, terminal    -->
+    <!-- Inter: dùng cho văn bản mô tả, dễ đọc với HR & nhà tuyển dụng -->
     <!-- ============================================================ -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- ============================================================ -->
-    <!-- FONT AWESOME CDN: Thư viện icon (shield, terminal, bug, ...)  -->
+    <!-- FONT AWESOME CDN: Bộ icon kỹ thuật & bảo mật                 -->
     <!-- ============================================================ -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- ============================================================ -->
-    <!-- SCRIPT CHÍNH: defer để không chặn render HTML                 -->
-    <!-- Xử lý: chuyển tab, typing effect, canvas background, copy email, ... -->
+    <!-- SCRIPT CHÍNH: defer giúp tải song song, chạy sau khi có DOM   -->
     <!-- ============================================================ -->
     <script src="script.js" defer></script>
 </head>
 <body>
 
     <!-- ============================================================ -->
-    <!-- CANVAS NỀN TOÀN TRANG: Vẽ hiệu ứng mạch điện tử LED trắng/xám -->
-    <!-- Canvas này được JS (script.js) xử lý vẽ animation              -->
-    <!-- Thuộc tính aria-hidden để screen reader bỏ qua                -->
+    <!-- CANVAS NỀN TOÀN TRANG: Mạch điện tử PCB & xung LED chạy dây  -->
+    <!-- Được vẽ bởi hàm initCircuitBackground() trong script.js       -->
     <!-- ============================================================ -->
     <canvas id="circuit-bg" aria-hidden="true"></canvas>
 
     <!-- ============================================================ -->
-    <!-- LOGO CỐ ĐỊNH GÓC DƯỚI BÊN PHẢI                                -->
-    <!-- Đã chuyển từ góc dưới bên TRÁI sang bên PHẢI theo yêu cầu.    -->
-    <!-- QUAN TRỌNG: vị trí trái/phải do CSS quyết định (thuộc tính    -->
-    <!-- left/right của #floating-logo trong style.css) — hãy sửa     -->
-    <!-- "left" thành "right" trong rule CSS tương ứng để khớp HTML.   -->
-    <!-- Khi click vào logo -> JS sẽ chuyển về Home + cuộn lên đầu     -->
+    <!-- LOGO NỔI CỐ ĐỊNH GÓC DƯỚI BÊN PHẢI                            -->
+    <!-- Bấm vào sẽ đưa về trang Home và cuộn mượt lên đầu trang       -->
     <!-- ============================================================ -->
     <a href="#" id="floating-logo" aria-label="ZaborAn - Back to Home">
         <img src="assets/logo.png" alt="ZaborAn Logo">
     </a>
 
     <!-- ============================================================ -->
-    <!-- NAVBAR: Thanh điều hướng trên cùng cố định                    -->
-    <!-- Trái: logo + tên thương hiệu "ZaborAn" (click -> Home)        -->
-    <!-- Phải: 4 nút điều hướng với data-target tương ứng 4 section    -->
+    <!-- NAVBAR: Thanh điều hướng cố định trên cùng                    -->
+    <!-- Trái: logo + tên thương hiệu ZaborAn (bấm để về Home)         -->
+    <!-- Phải: 4 mục chính của Portfolio (SPA, không reload trang)     -->
     <!-- ============================================================ -->
     <header class="navbar" id="main-navbar">
-        <!-- Logo + tên thương hiệu bên trái -->
         <a href="#" class="brand" data-target="home">
-            <!-- Đã thay icon khiên Font Awesome bằng logo thật của ZaborAn -->
             <img src="assets/logo.png" alt="ZaborAn Logo" class="brand-logo">
             <span class="brand-text">ZaborAn</span>
         </a>
 
-        <!-- Danh sách 4 nút điều hướng bên phải -->
         <nav class="nav-links" aria-label="Main navigation">
-            <!-- Nút Home (mặc định active) -->
             <a href="#" class="nav-link active" data-target="home">Home</a>
-
-            <!-- Nút Projects & Achievements -->
             <a href="#" class="nav-link" data-target="projects">Projects &amp; Achievements</a>
-
-            <!-- Nút Roadmap & Development (đã đổi tên từ "Career Roadmap") -->
             <a href="#" class="nav-link" data-target="roadmap">Roadmap &amp; Development</a>
-
-            <!-- Nút Contact & Connect -->
             <a href="#" class="nav-link" data-target="contact">Contact &amp; Connect</a>
         </nav>
     </header>
 
     <!-- ============================================================ -->
-    <!-- MAIN: Chứa 4 section chính (page-section)                     -->
-    <!-- Chỉ section có class "active" được hiển thị                   -->
+    <!-- NỘI DUNG CHÍNH: 4 SECTION (CHỈ SECTION CÓ CLASS "active" HIỆN)-->
     <!-- ============================================================ -->
     <main class="main-content">
 
         <!-- ======================================================== -->
-        <!-- SECTION 1: HOME (id="home") - Mặc định active            -->
-        <!-- Gồm 4 khối dọc: Hero / Focus Areas / Tools / Explore      -->
+        <!-- SECTION 1: HOME (id="home") - MẶC ĐỊNH HIỂN THỊ          -->
+        <!-- Gồm: Hero / 01 Personal Profile / 02 Focus Areas /       -->
+        <!--      03 Programming Languages (hàng dọc) / 04 Explore      -->
         <!-- ======================================================== -->
         <section id="home" class="page-section active">
 
-            <!-- ======================================================== -->
-            <!-- KHỐI 1 — HERO & GIỚI THIỆU BẢN THÂN                      -->
-            <!-- Giữ nguyên nội dung giới thiệu, chỉ đổi icon avatar      -->
-            <!-- sang logo thật ở bên phải                                 -->
-            <!-- ======================================================== -->
+            <!-- ==================================================== -->
+            <!-- KHỐI HERO: GIỚI THIỆU TỔNG QUAN & LOGO CHÍNH         -->
+            <!-- ==================================================== -->
             <div class="hero">
-                <!-- Khối chữ bên trái -->
                 <div class="hero-text">
-                    <!-- Dòng chào nhỏ -->
                     <p class="hero-greeting">
                         <i class="fas fa-terminal"></i> Hello, I am
                     </p>
 
-                    <!-- Alias lớn -->
                     <h1 class="hero-alias">ZaborAn</h1>
 
-                    <!-- Tên thật + năm sinh -->
                     <p class="hero-realname">
                         <i class="fas fa-id-card"></i>
-                        Le Dinh Thuc <span class="dot">&middot;</span> born 2007
+                        <span>Le Dinh Thuc <span class="dot">&middot;</span> Born 2007</span>
                     </p>
 
-                    <!-- Dòng hiệu ứng gõ chữ động (JS điều khiển) -->
+                    <!-- Dòng hiệu ứng gõ chữ động (điều khiển bởi script.js) -->
                     <p class="hero-role">
                         <span id="typing-role"></span><span class="cursor">|</span>
                     </p>
 
-                    <!-- Trường học & chuyên ngành -->
+                    <!-- Thông tin trường & chuyên ngành (bọc trong span để không bị tách cột) -->
                     <p class="hero-education">
                         <i class="fas fa-graduation-cap"></i>
-                        Information Security Student at
-                        <strong>Academy of Cryptography Techniques (KMA)</strong>
-                        &mdash; Ho Chi Minh City Campus
+                        <span>
+                            Information Security Student at
+                            <strong>Academy of Cryptography Techniques (KMA)</strong>
+                            &mdash; Ho Chi Minh City Campus
+                        </span>
                     </p>
 
-                    <!-- Định hướng cốt lõi -->
+                    <!-- Định hướng nghề nghiệp cốt lõi -->
                     <p class="hero-focus">
                         <i class="fas fa-crosshairs"></i>
-                        Core Focus:
+                        <span>Core Focus:</span>
                         <span class="badge badge-blue">Blue Team</span>
                         <span class="badge badge-blue">Digital Forensics</span>
                         <span class="badge badge-green">SOC Analyst</span>
                         <span class="badge badge-green">DFIR &mdash; Endpoint &amp; Memory Forensics</span>
                     </p>
-
-                    <!-- Tóm tắt bộ kỹ năng cốt lõi -->
-                    <div class="hero-skills">
-                        <span class="skill-chip"><i class="fas fa-network-wired"></i> Wireshark</span>
-                        <span class="skill-chip"><i class="fas fa-memory"></i> Volatility 3</span>
-                        <span class="skill-chip"><i class="fas fa-file-code"></i> HxD</span>
-                        <span class="skill-chip"><i class="fab fa-linux"></i> Linux</span>
-                        <span class="skill-chip"><i class="fas fa-sitemap"></i> Cisco Networking</span>
-                        <span class="skill-chip"><i class="fab fa-python"></i> Python</span>
-                    </div>
                 </div>
 
-                <!-- Khối hình bên phải: logo thật thay cho icon hacker cũ -->
+                <!-- Logo chính bên phải Hero -->
                 <div class="hero-visual">
                     <div class="hero-avatar">
                         <img src="assets/logo.png" alt="ZaborAn Emblem">
@@ -161,29 +133,86 @@
                 </div>
             </div>
 
-            <!-- ======================================================== -->
-            <!-- KHỐI 2 — "01 FOCUS AREAS"                                -->
-            <!-- Lưới 6 thẻ (3 cột x 2 hàng), mỗi thẻ có nhãn EXHIBIT-XX  -->
-            <!-- ở góc trên để gợi ý phong cách "hồ sơ điều tra"          -->
-            <!-- Đây là nội dung cố định, không cần sample comment thêm   -->
-            <!-- vì danh sách 6 mảng chuyên môn này là cố định.           -->
-            <!-- ======================================================== -->
+            <!-- ==================================================== -->
+            <!-- KHỐI 01: PERSONAL PROFILE (THÔNG TIN CÁ NHÂN CHO CV) -->
+            <!-- Tổng hợp thông tin học vấn, định hướng và nền tảng   -->
+            <!-- thực hành thực tế để HR & nhà tuyển dụng xem nhanh   -->
+            <!-- ==================================================== -->
+            <div class="home-section profile-block">
+                <h2 class="home-block-title">
+                    <span class="block-number">01</span> PERSONAL PROFILE
+                </h2>
+
+                <div class="profile-card">
+                    <!-- Cột trái: Thông tin định danh & học vấn -->
+                    <div class="profile-meta-list">
+                        <div class="profile-row">
+                            <span class="profile-label"><i class="fas fa-user"></i> Full Name</span>
+                            <span class="profile-value">Le Dinh Thuc (Alias: ZaborAn)</span>
+                        </div>
+                        <div class="profile-row">
+                            <span class="profile-label"><i class="fas fa-calendar"></i> Year of Birth</span>
+                            <span class="profile-value">2007</span>
+                        </div>
+                        <div class="profile-row">
+                            <span class="profile-label"><i class="fas fa-location-dot"></i> Location</span>
+                            <span class="profile-value">Ho Chi Minh City, Vietnam</span>
+                        </div>
+                        <div class="profile-row">
+                            <span class="profile-label"><i class="fas fa-university"></i> University</span>
+                            <span class="profile-value">Academy of Cryptography Techniques (KMA) &mdash; HCMC Campus</span>
+                        </div>
+                        <div class="profile-row">
+                            <span class="profile-label"><i class="fas fa-shield-halved"></i> Major</span>
+                            <span class="profile-value">Information Security</span>
+                        </div>
+                        <div class="profile-row">
+                            <span class="profile-label"><i class="fas fa-bullseye"></i> Career Track</span>
+                            <span class="profile-value">SOC Analyst Intern &rarr; DFIR Specialist (Endpoint &amp; Memory Forensics)</span>
+                        </div>
+                    </div>
+
+                    <!-- Cột phải: Nền tảng học thuật -->
+                    <div class="profile-summary">
+                        <div class="profile-summary-item">
+                            <h4><i class="fas fa-book"></i> Academic Foundation</h4>
+                            <ul class="profile-foundation-list">
+                                <li><i class="fas fa-angle-right"></i> Computer Networking</li>
+                                <li><i class="fas fa-angle-right"></i> Cryptography</li>
+                                <li><i class="fas fa-angle-right"></i> C++ Programming</li>
+                                <li><i class="fas fa-angle-right"></i> Python Programming</li>
+                                <li><i class="fas fa-angle-right"></i> Digital Forensics &amp; Incident Investigation</li>
+                            </ul>
+                        </div>
+
+                        <div class="profile-quick-links">
+                            <a href="https://github.com/leeddinhfthucws000-code" target="_blank" rel="noopener" class="profile-action-link">
+                                <i class="fab fa-github"></i> GitHub Profile
+                            </a>
+                            <a href="#" class="profile-action-link" data-target="contact">
+                                <i class="fas fa-envelope"></i> Contact Info
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================================================== -->
+            <!-- KHỐI 02: FOCUS AREAS (6 MẢNG CHUYÊN MÔN CHÍNH)       -->
+            <!-- ==================================================== -->
             <div class="home-section focus-areas-block">
                 <h2 class="home-block-title">
-                    <span class="block-number">01</span> FOCUS AREAS
+                    <span class="block-number">02</span> FOCUS AREAS
                 </h2>
 
                 <div class="exhibit-grid">
-
-                    <!-- EXHIBIT-01: SOC Alert Triage -->
                     <div class="exhibit-card">
                         <span class="exhibit-tag">EXHIBIT-01</span>
                         <div class="exhibit-icon"><i class="fas fa-bell"></i></div>
                         <h4>SOC Alert Triage</h4>
-                        <p>Alert analysis, priority triaging, and proactive defense.</p>
+                        <p>Alert analysis, priority triaging, and proactive defense monitoring.</p>
                     </div>
 
-                    <!-- EXHIBIT-02: DFIR -->
                     <div class="exhibit-card">
                         <span class="exhibit-tag">EXHIBIT-02</span>
                         <div class="exhibit-icon"><i class="fas fa-magnifying-glass"></i></div>
@@ -191,127 +220,209 @@
                         <p>Digital Forensics and Incident Response &mdash; collecting and analyzing digital evidence.</p>
                     </div>
 
-                    <!-- EXHIBIT-03: Malware Analysis -->
                     <div class="exhibit-card">
                         <span class="exhibit-tag">EXHIBIT-03</span>
                         <div class="exhibit-icon"><i class="fas fa-bug"></i></div>
                         <h4>Malware Analysis</h4>
-                        <p>Basic malware analysis: behavior, indicators, static/dynamic analysis.</p>
+                        <p>Foundational malware inspection: behavior, IOCs, static and dynamic triage.</p>
                     </div>
 
-                    <!-- EXHIBIT-04: Windows Forensics -->
                     <div class="exhibit-card">
                         <span class="exhibit-tag">EXHIBIT-04</span>
                         <div class="exhibit-icon"><i class="fas fa-clock-rotate-left"></i></div>
                         <h4>Windows Forensics</h4>
-                        <p>Windows system artifacts: registry, event logs, filesystem timeline.</p>
+                        <p>Windows system artifacts: registry hives, event logs, and filesystem timeline.</p>
                     </div>
 
-                    <!-- EXHIBIT-05: Network Traffic Analysis -->
                     <div class="exhibit-card">
                         <span class="exhibit-tag">EXHIBIT-05</span>
                         <div class="exhibit-icon"><i class="fas fa-wave-square"></i></div>
                         <h4>Network Traffic Analysis</h4>
-                        <p>Reading and analyzing network traffic, detecting anomalies.</p>
+                        <p>Inspecting PCAP traffic, protocol behavior, and detecting network anomalies.</p>
                     </div>
 
-                    <!-- EXHIBIT-06: CTF & Practical Labs -->
                     <div class="exhibit-card">
                         <span class="exhibit-tag">EXHIBIT-06</span>
                         <div class="exhibit-icon"><i class="fas fa-flag"></i></div>
                         <h4>CTF &amp; Practical Labs</h4>
-                        <p>CTF writeups and practical labs to hone investigative thinking and documentation skills.</p>
+                        <p>Forensics CTF challenges and lab write-ups to sharpen investigative methodology.</p>
                     </div>
-
                 </div>
             </div>
 
-            <!-- ======================================================== -->
-            <!-- KHỐI 3 — "02 TOOLS & TECHNICAL SKILLS"                   -->
-            <!-- Chia 2 nhóm: Ngôn ngữ lập trình / Công cụ Forensics-OS   -->
-            <!-- ======================================================== -->
-            <div class="home-section tools-skills-block">
+            <!-- ==================================================== -->
+            <!-- KHỐI 03: PROGRAMMING & SCRIPTING LANGUAGES           -->
+            <!-- Chỉ hiển thị 3 ngôn ngữ chính theo hàng dọc để dễ    -->
+            <!-- lướt từ trên xuống dưới, gọn gàng và không rối mắt.  -->
+            <!-- ==================================================== -->
+            <div class="home-section languages-block">
                 <h2 class="home-block-title">
-                    <span class="block-number">02</span> TOOLS &amp; TECHNICAL SKILLS
+                    <span class="block-number">03</span> PROGRAMMING &amp; SCRIPTING LANGUAGES
                 </h2>
 
-                <!-- ----- NHÓM A: Ngôn ngữ lập trình & Scripting ----- -->
-                <h3 class="tools-group-title">Programming &amp; Scripting Languages</h3>
-                <div class="tools-grid">
-                    <div class="tool-chip"><i class="fas fa-code"></i> C++</div>
-                    <div class="tool-chip"><i class="fab fa-python"></i> Python</div>
-                    <div class="tool-chip"><i class="fas fa-terminal"></i> Bash (Terminal Scripting)</div>
+                <!-- Danh sách xếp dọc (1 cột) -->
+                <div class="languages-vertical-list">
 
-                    <!--
-                    GHI CHÚ: Để thêm 1 ngôn ngữ lập trình mới vào đây,
-                    copy 1 thẻ <div class="tool-chip"> ở trên rồi dán xuống dưới,
-                    sau đó đổi icon Font Awesome (vd: fab fa-java cho Java,
-                    fab fa-js cho JavaScript, fab fa-golang cho Go) và đổi tên
-                    ngôn ngữ tương ứng.
-                    -->
-                </div>
+                    <!-- Ngôn ngữ 1: C++ -->
+                    <div class="language-row">
+                        <div class="language-badge">
+                            <i class="fas fa-code"></i>
+                            <span class="language-name">C++</span>
+                        </div>
+                        <p class="language-desc">
+                            Structured &amp; Object-Oriented Programming, Data Structures &amp; Algorithms, low-level logic.
+                        </p>
+                    </div>
 
-                <!-- ----- NHÓM B: Công cụ Forensics, OS & Security ----- -->
-                <h3 class="tools-group-title">Forensics, OS &amp; Security Tools</h3>
-                <div class="tools-grid">
-                    <div class="tool-chip">
-                        <i class="fas fa-memory"></i> Volatility 3
-                        <span class="tool-note">(Memory Forensics)</span>
+                    <!-- Ngôn ngữ 2: Python -->
+                    <div class="language-row">
+                        <div class="language-badge">
+                            <i class="fab fa-python"></i>
+                            <span class="language-name">Python</span>
+                        </div>
+                        <p class="language-desc">
+                            Security scripting, cryptography &amp; steganography lab tools, automated parsing.
+                        </p>
                     </div>
-                    <div class="tool-chip">
-                        <i class="fas fa-magnifying-glass"></i> Autopsy
-                        <span class="tool-note">(Digital Forensics)</span>
-                    </div>
-                    <div class="tool-chip">
-                        <i class="fas fa-network-wired"></i> Wireshark
-                        <span class="tool-note">(Packet Analysis)</span>
-                    </div>
-                    <div class="tool-chip">
-                        <i class="fab fa-linux"></i> Linux
-                        <span class="tool-note">(Ubuntu / Kali)</span>
-                    </div>
-                    <div class="tool-chip">
-                        <i class="fab fa-windows"></i> Windows
-                        <span class="tool-note">(Internals &amp; Event Logs)</span>
+
+                    <!-- Ngôn ngữ 3: Bash -->
+                    <div class="language-row">
+                        <div class="language-badge">
+                            <i class="fas fa-terminal"></i>
+                            <span class="language-name">Bash</span>
+                        </div>
+                        <p class="language-desc">
+                            Linux terminal &amp; shell scripting, log inspection, and command-line workflow automation.
+                        </p>
                     </div>
 
                     <!--
-                    GHI CHÚ: Để thêm 1 công cụ mới vào nhóm này, copy 1 thẻ
-                    <div class="tool-chip"> ở trên rồi dán xuống dưới. Đổi icon
-                    Font Awesome phù hợp, tên công cụ, và phần ghi chú trong
-                    <span class="tool-note"> (nếu cần — không bắt buộc).
+                    =================================================================
+                    KHUNG MẪU THÊM NGÔN NGỮ LẬP TRÌNH MỚI (CHỈNH TRONG CODE HTML)
+                    Hướng dẫn thêm:
+                      1. Copy khối <div class="language-row"> bên dưới.
+                      2. Dán vào ngay phía trên dòng comment này (trong .languages-vertical-list).
+                      3. Đổi icon Font Awesome, tên ngôn ngữ và mô tả ngắn bằng Tiếng Anh.
+
+                    MẪU COPY:
+                    <div class="language-row">
+                        <div class="language-badge">
+                            <i class="fas fa-terminal"></i>
+                            <span class="language-name">PowerShell</span>
+                        </div>
+                        <p class="language-desc">
+                            Windows administration, event log querying, and endpoint triage scripting.
+                        </p>
+                    </div>
+                    =================================================================
                     -->
+
                 </div>
             </div>
 
-            <!-- ======================================================== -->
-            <!-- KHỐI 4 — "03 EXPLORE SECTIONS"                           -->
-            <!-- 3 thẻ preview dẫn nhanh sang 3 mục còn lại, tên khớp      -->
-            <!-- 100% với nhãn trên Navbar                                 -->
-            <!-- ======================================================== -->
+            <!-- ==================================================== -->
+            <!-- KHỐI 04: TOOLS (CÔNG CỤ PHÂN TÍCH & BẢO MẬT)        -->
+            <!-- Xếp hàng dọc đồng bộ với khối Ngôn ngữ ở trên        -->
+            <!-- ==================================================== -->
+            <div class="home-section tools-block">
+                <h2 class="home-block-title">
+                    <span class="block-number">04</span> TOOLS
+                </h2>
+
+                <div class="languages-vertical-list">
+
+                    <!-- Công cụ 1: Autopsy -->
+                    <div class="language-row">
+                        <div class="language-badge">
+                            <i class="fas fa-hard-drive"></i>
+                            <span class="language-name">Autopsy</span>
+                        </div>
+                        <p class="language-desc">
+                            Digital forensics platform for disk image inspection, file recovery, and timeline analysis.
+                        </p>
+                    </div>
+
+                    <!-- Công cụ 2: Volatility 3 -->
+                    <div class="language-row">
+                        <div class="language-badge">
+                            <i class="fas fa-memory"></i>
+                            <span class="language-name">Volatility 3</span>
+                        </div>
+                        <p class="language-desc">
+                            Memory forensics framework for analyzing RAM dumps, processes, and suspicious artifacts.
+                        </p>
+                    </div>
+
+                    <!-- Công cụ 3: Wireshark -->
+                    <div class="language-row">
+                        <div class="language-badge">
+                            <i class="fas fa-network-wired"></i>
+                            <span class="language-name">Wireshark</span>
+                        </div>
+                        <p class="language-desc">
+                            Network protocol analyzer for deep packet inspection and traffic troubleshooting.
+                        </p>
+                    </div>
+
+                    <!-- Công cụ 4: HxD -->
+                    <div class="language-row">
+                        <div class="language-badge">
+                            <i class="fas fa-file-code"></i>
+                            <span class="language-name">HxD</span>
+                        </div>
+                        <p class="language-desc">
+                            Hex editor for inspecting raw binary headers, file signatures, and hidden payloads.
+                        </p>
+                    </div>
+
+                    <!--
+                    =================================================================
+                    KHUNG MẪU THÊM CÔNG CỤ MỚI (CHỈNH TRONG CODE HTML)
+                    Hướng dẫn thêm:
+                      1. Copy khối <div class="language-row"> bên dưới.
+                      2. Dán vào ngay phía trên dòng comment này (trong khối 04 TOOLS).
+                      3. Đổi icon Font Awesome, tên công cụ và mô tả ngắn bằng Tiếng Anh.
+
+                    MẪU COPY:
+                    <div class="language-row">
+                        <div class="language-badge">
+                            <i class="fas fa-magnifying-glass"></i>
+                            <span class="language-name">CyberChef</span>
+                        </div>
+                        <p class="language-desc">
+                            Data decoding, encoding, and cryptographic transformation utility for investigations.
+                        </p>
+                    </div>
+                    =================================================================
+                    -->
+
+                </div>
+            </div>
+
+            <!-- ==================================================== -->
+            <!-- KHỐI 05: EXPLORE SECTIONS (3 THẺ DẪN SANG MỤC CON)   -->
+            <!-- ==================================================== -->
             <div class="home-section explore-sections-block">
                 <h2 class="home-block-title">
-                    <span class="block-number">03</span> EXPLORE SECTIONS
+                    <span class="block-number">05</span> EXPLORE SECTIONS
                 </h2>
 
                 <div class="preview-grid">
 
-                    <!-- === PREVIEW CARD 1: Dẫn tới Projects & Achievements === -->
+                    <!-- Preview 1: Projects & Achievements -->
                     <div class="preview-card" data-goto="projects">
                         <div class="preview-header">
                             <i class="fas fa-folder-open preview-icon"></i>
                             <h3>Projects &amp; Achievements</h3>
                         </div>
                         <div class="preview-body">
-                            <!-- Số liệu nhanh -->
                             <div class="preview-stats">
-                                <span><strong>4+</strong> Labs</span>
-                                <span><strong>2</strong> CTF</span>
+                                <span><strong>01</strong> Projects</span>
+                                <span><strong>02</strong> Achievements</span>
                             </div>
-                            <!-- Preview công cụ tiêu biểu -->
                             <ul class="preview-list">
-                                <li><i class="fas fa-check"></i> Memory Forensics</li>
-                                <li><i class="fas fa-check"></i> Cisco 3-Tier Network</li>
+                                <li><i class="fas fa-check"></i> Technical Projects &amp; CTF Roles</li>
+                                <li><i class="fas fa-check"></i> Certifications &amp; Recognitions</li>
                             </ul>
                         </div>
                         <div class="preview-footer">
@@ -319,43 +430,34 @@
                         </div>
                     </div>
 
-                    <!-- === PREVIEW CARD 2: Dẫn tới Roadmap & Development (đã đổi tên) === -->
+                    <!-- Preview 2: Roadmap & Development -->
                     <div class="preview-card" data-goto="roadmap">
                         <div class="preview-header">
                             <i class="fas fa-road preview-icon"></i>
                             <h3>Roadmap &amp; Development</h3>
                         </div>
                         <div class="preview-body">
-                            <!-- Thanh tiến độ thu nhỏ -->
-                            <div class="mini-progress">
-                                <div class="mini-progress-label">
-                                    <span>SOC Intern</span>
-                                    <span>DFIR Specialist</span>
-                                </div>
-                                <div class="mini-progress-bar">
-                                    <div class="mini-progress-fill"></div>
-                                </div>
-                            </div>
-                            <p class="preview-desc">From foundation to DFIR Specialist</p>
+                            <ul class="preview-list">
+                                <li><i class="fas fa-check"></i> CTF Write-ups (GitHub Links)</li>
+                                <li><i class="fas fa-check"></i> Learning Log &amp; Research Notes</li>
+                            </ul>
+                            <p class="preview-desc">Click items inside to open GitHub repositories &amp; study notes.</p>
                         </div>
                         <div class="preview-footer">
                             <span class="preview-link">View Details <i class="fas fa-arrow-right"></i></span>
                         </div>
                     </div>
 
-                    <!-- === PREVIEW CARD 3: Dẫn tới Contact & Connect === -->
+                    <!-- Preview 3: Contact & Connect -->
                     <div class="preview-card" data-goto="contact">
                         <div class="preview-header">
                             <i class="fas fa-satellite-dish preview-icon"></i>
                             <h3>Contact &amp; Connect</h3>
                         </div>
                         <div class="preview-body">
-                            <!-- Trạng thái hiện tại: đã đổi từ "Open for SOC Internship" -->
-                            <!-- sang "Learning & Developing Skills" theo yêu cầu mới     -->
                             <p class="status-badge">
                                 <span class="status-dot"></span> Learning &amp; Developing Skills
                             </p>
-                            <!-- Nút copy email nhanh tại chỗ -->
                             <button class="btn-copy-mini" id="copy-email-mini" type="button">
                                 <i class="fas fa-copy"></i> Copy Email
                             </button>
@@ -372,179 +474,184 @@
 
         <!-- ======================================================== -->
         <!-- SECTION 2: PROJECTS & ACHIEVEMENTS (id="projects")       -->
-        <!-- Gồm: nút back, bộ lọc, lưới dự án, khung chờ chứng chỉ   -->
+        <!-- Bố cục 2 phần rõ ràng từ trên xuống dưới:                -->
+        <!--   01. Projects (Dự án, Lab, Ban tổ chức CTF...)          -->
+        <!--   02. Certifications & Achievements (Chứng chỉ, Bằng)    -->
+        <!-- Thêm mục mới trực tiếp trong code HTML theo khung mẫu.   -->
         <!-- ======================================================== -->
         <section id="projects" class="page-section">
 
-            <!-- Nút quay lại Home -->
             <a href="#" class="back-btn" data-target="home">
                 <i class="fas fa-arrow-left"></i> Back to Home
             </a>
 
-            <!-- Tiêu đề section -->
             <h2 class="section-title">
                 <i class="fas fa-folder-open"></i> Projects &amp; Achievements
             </h2>
 
-            <!-- ----- PHẦN A: FEATURED PROJECTS & LABS ----- -->
+            <!-- ==================================================== -->
+            <!-- PHẦN 1 (TRÊN): PROJECTS                              -->
+            <!-- Nơi trưng bày các dự án thực tế hoặc vai trò Ban tổ  -->
+            <!-- chức cuộc thi CTF. Hiện tại để trống chờ cập nhật,   -->
+            <!-- khi thêm dự án mới thì mở comment khung mẫu bên dưới -->
+            <!-- ==================================================== -->
             <h3 class="subsection-title">
-                <i class="fas fa-flask"></i> Featured Projects &amp; Labs
+                <i class="fas fa-diagram-project"></i> 01 &mdash; Projects
             </h3>
 
-            <!-- Thanh lọc danh mục (JS sẽ xử lý ẩn/hiện theo data-category) -->
-            <div class="filter-bar" id="project-filter">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="dfir">DFIR &amp; Forensics</button>
-                <button class="filter-btn" data-filter="network">Network &amp; System</button>
-                <button class="filter-btn" data-filter="crypto">Cryptography</button>
-            </div>
-
-            <!-- Lưới dự án -->
-            <!-- GHI CHÚ: Để thêm dự án mới, copy 1 khối <article class="project-card"> -->
-            <!-- và sửa data-category + nội dung bên trong.                -->
-            <div class="projects-grid">
-
-                <!-- ===== DỰ ÁN 1: Memory & Artifact Forensics ===== -->
-                <article class="project-card" data-category="dfir">
-                    <div class="project-icon"><i class="fas fa-memory"></i></div>
-                    <h4>Memory &amp; Artifact Forensics Investigation</h4>
-                    <p>
-                        Analyzed a Windows memory dump (<code>.vmem</code>) using
-                        <strong>Volatility 3</strong> to extract processes, network
-                        connections, and injected code. Inspected binary file
-                        structures with <strong>HxD</strong>.
-                    </p>
-                    <div class="project-tags">
-                        <span class="tag">Volatility 3</span>
-                        <span class="tag">HxD</span>
-                        <span class="tag">Memory Forensics</span>
-                    </div>
-                </article>
-
-                <!-- ===== DỰ ÁN 2: Enterprise 3-Tier Network ===== -->
-                <article class="project-card" data-category="network">
-                    <div class="project-icon"><i class="fas fa-network-wired"></i></div>
-                    <h4>Enterprise 3-Tier Network Architecture</h4>
-                    <p>
-                        Designed a corporate network on <strong>GNS3 / Cisco</strong>
-                        with VLANs, 802.1Q trunking, ACLs, and
-                        <strong>Windows Server 2022</strong> (AD / DNS / DHCP).
-                    </p>
-                    <div class="project-tags">
-                        <span class="tag">GNS3</span>
-                        <span class="tag">Cisco</span>
-                        <span class="tag">VLAN / ACL</span>
-                        <span class="tag">Windows Server</span>
-                    </div>
-                </article>
-
-                <!-- ===== DỰ ÁN 3: Packet Analysis Lab ===== -->
-                <article class="project-card" data-category="network">
-                    <div class="project-icon"><i class="fas fa-wave-square"></i></div>
-                    <h4>Packet Analysis &amp; Network Troubleshooting Lab</h4>
-                    <p>
-                        Captured and analyzed <strong>ARP</strong> and
-                        <strong>ICMP</strong> packets with Wireshark; configured
-                        static routing and DHCP on Cisco routers.
-                    </p>
-                    <div class="project-tags">
-                        <span class="tag">Wireshark</span>
-                        <span class="tag">ARP / ICMP</span>
-                        <span class="tag">Static Routing</span>
-                        <span class="tag">DHCP</span>
-                    </div>
-                </article>
-
-                <!-- ===== DỰ ÁN 4: Applied Cryptography & LSB Steganography ===== -->
-                <article class="project-card" data-category="crypto">
-                    <div class="project-icon"><i class="fas fa-lock"></i></div>
-                    <h4>Applied Cryptography &amp; LSB Steganography Web App</h4>
-                    <p>
-                        Built a <strong>Python / Flask</strong> app simulating digital
-                        signatures, Diffie-Hellman key exchange (MITM-resistant),
-                        LSB image steganography (PSNR), and Shannon Entropy
-                        measurement.
-                    </p>
-                    <div class="project-tags">
-                        <span class="tag">Python</span>
-                        <span class="tag">Flask</span>
-                        <span class="tag">Diffie-Hellman</span>
-                        <span class="tag">LSB / PSNR</span>
-                    </div>
-                </article>
-
-                <!-- GHI CHÚ TIẾNG VIỆT: Để thêm dự án mới, copy khối <article class="project-card"> ở trên -->
-                <!-- rồi dán xuống dưới, sửa data-category (dfir / network / crypto) và nội dung. -->
-
-            </div>
-
-            <!-- ----- PHẦN B: CERTIFICATIONS & ACHIEVEMENTS ----- -->
-            <h3 class="subsection-title">
-                <i class="fas fa-certificate"></i> Certifications &amp; Achievements
-            </h3>
-
-            <!-- Hiện tại chưa có chứng chỉ nào -> hiển thị khung chờ viền nét đứt -->
-            <!-- thay vì để trống hoặc hiển thị dữ liệu mẫu giả.                   -->
+            <!-- LƯU Ý: Khi mở comment khối .projects-grid bên dưới để thêm dự án -->
+            <!-- thật đầu tiên, hãy XÓA hoặc comment lại khối .empty-placeholder-box -->
+            <!-- ngay bên dưới đây để tránh hiển thị trùng lặp.                      -->
             <div class="empty-placeholder-box">
-                <i class="fas fa-box-archive placeholder-icon"></i>
-                <p>No certifications added yet &mdash; Currently building hands-on labs &amp; foundational skills.</p>
+                <i class="fas fa-folder-plus placeholder-icon"></i>
+                <p>No projects added yet &mdash; Featured projects and CTF organizing roles will be listed here.</p>
             </div>
 
             <!--
             =====================================================================
-             MẪU THẺ CHỨNG CHỈ (CERT CARD) - DÙNG KHI ĐẠT ĐƯỢC CHỨNG CHỈ ĐẦU TIÊN
-             Hướng dẫn sử dụng:
-               1. Khi đạt (hoặc đang học) 1 chứng chỉ, hãy MỞ comment đoạn code
-                  bên dưới (xóa cặp ký tự "<!--" và "-->
-            " bao quanh toàn khối).
-            2. Trong mỗi <div class="cert-card">
-                , sửa:
-                - class="in-progress" hoặc "achieved" trong <div class="cert-status">
-                    tùy theo trạng thái thật (đang học / đã đạt được).
-                    - Tên chứng chỉ trong thẻ <h4>
-                        .
-                        - Mô tả ngắn gọn 1 dòng trong thẻ <p>
-                            .
-                            - Icon trong <div class="cert-icon">
-                                (tham khảo thêm icon tại
-                                Font Awesome, ví dụ fa-award, fa-certificate, fa-spinner...).
-                                3. Muốn thêm chứng chỉ thứ 2, thứ 3,... chỉ cần copy thêm 1 khối
-                                <div class="cert-card">
-                                    và dán vào bên trong <div class="cert-grid">
-                                        .
-                                        4. Sau khi đã có ít nhất 1 chứng chỉ thật, hãy XÓA khung
-                                        "empty-placeholder-box" ở trên để tránh hiển thị trùng lặp.
-                                        =====================================================================
+            KHUNG MẪU THÊM DỰ ÁN MỚI (VÍ DỤ: DỰ ÁN KỸ THUẬT / BAN TỔ CHỨC CTF)
+            Hướng dẫn sử dụng:
+              1. Khi có dự án thật muốn đưa vào CV, hãy MỞ comment khối
+                 <div class="projects-grid">...</div> bên dưới (xóa cặp dấu mở
+                 và đóng comment bao quanh khối này).
+              2. Xóa hoặc comment lại khối <div class="empty-placeholder-box"> ở trên.
+              3. Trong mỗi <article class="project-card">, chỉnh sửa:
+                 - .project-kind: Loại dự án (vd: CTF Organizer / Security Tool / Research)
+                 - Icon trong .project-icon
+                 - Tiêu đề <h4> và mô tả ngắn <p> bằng Tiếng Anh
+                 - Các thẻ kỹ năng (.tag)
+                 - Link GitHub trong <a class="card-github-link"> (xóa .project-footer nếu không có link).
+              4. Muốn thêm dự án thứ 2, thứ 3... thì copy thêm 1 khối <article class="project-card">
+                 và dán vào bên trong <div class="projects-grid">.
 
-                                        <div class="cert-grid">
+            <div class="projects-grid">
 
-                                            <div class="cert-card">
-                                                <div class="cert-status in-progress">In Progress</div>
-                                                <div class="cert-icon"><i class="fas fa-spinner"></i></div>
-                                                <h4>Tên chứng chỉ (vd: CompTIA Security+)</h4>
-                                                <p>Mô tả ngắn gọn về chứng chỉ này</p>
-                                            </div>
+                <article class="project-card">
+                    <div class="project-card-top">
+                        <div class="project-icon"><i class="fas fa-flag-checkered"></i></div>
+                        <span class="project-kind">CTF Organizer</span>
+                    </div>
+                    <h4>[Event Name] CTF Competition &mdash; Challenge Author &amp; Organizer</h4>
+                    <p>
+                        Co-organized a Capture The Flag event, authored Digital Forensics
+                        challenges, and managed challenge infrastructure for participants.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">CTF Organizer</span>
+                        <span class="tag">Digital Forensics</span>
+                        <span class="tag">Event Operations</span>
+                    </div>
+                    <div class="project-footer">
+                        <a class="card-github-link" href="https://github.com/leeddinhfthucws000-code/TEN-REPO" target="_blank" rel="noopener">
+                            <i class="fab fa-github"></i> View on GitHub <i class="fas fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </article>
 
-                                            <div class="cert-card">
-                                                <div class="cert-status achieved">Achieved</div>
-                                                <div class="cert-icon"><i class="fas fa-award"></i></div>
-                                                <h4>Tên chứng chỉ (vd: picoCTF Participant)</h4>
-                                                <p>Mô tả ngắn gọn về chứng chỉ này</p>
-                                            </div>
+                <article class="project-card">
+                    <div class="project-card-top">
+                        <div class="project-icon"><i class="fas fa-terminal"></i></div>
+                        <span class="project-kind">Security Tool</span>
+                    </div>
+                    <h4>[Project Name]</h4>
+                    <p>
+                        Brief technical description of the problem solved, tools/languages used,
+                        and measurable results.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">DFIR</span>
+                    </div>
+                    <div class="project-footer">
+                        <a class="card-github-link" href="https://github.com/leeddinhfthucws000-code/TEN-REPO" target="_blank" rel="noopener">
+                            <i class="fab fa-github"></i> View on GitHub <i class="fas fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </article>
 
-                                        </div>
-                                        -->
+            </div>
+            =====================================================================
+            -->
+
+            <!-- ==================================================== -->
+            <!-- PHẦN 2 (DƯỚI): CERTIFICATIONS & ACHIEVEMENTS         -->
+            <!-- Nơi trưng bày chứng chỉ mạng, chứng chỉ bảo mật,     -->
+            <!-- bằng khen cuộc thi hoặc bằng tốt nghiệp đại học.     -->
+            <!-- Hiện tại chưa có dữ liệu nên hiển thị khung chờ sạch -->
+            <!-- ==================================================== -->
+            <h3 class="subsection-title">
+                <i class="fas fa-certificate"></i> 02 &mdash; Certifications &amp; Achievements
+            </h3>
+
+            <!-- LƯU Ý: Khi bạn mở comment khối .cert-grid bên dưới để thêm chứng chỉ -->
+            <!-- thật đầu tiên, hãy XÓA hoặc comment lại khối .empty-placeholder-box  -->
+            <!-- ngay bên dưới đây để tránh hiển thị trùng lặp.                       -->
+            <div class="empty-placeholder-box">
+                <i class="fas fa-award placeholder-icon"></i>
+                <p>No certifications or achievements added yet &mdash; Certificates, awards, and diplomas will be listed here.</p>
+            </div>
+
+            <!--
+            =====================================================================
+            KHUNG MẪU THẺ CHỨNG CHỈ / THÀNH TỰU / BẰNG CẤP (THÊM TRONG CODE)
+            Hướng dẫn sử dụng:
+              1. Khi có chứng chỉ, bằng khen hoặc bằng tốt nghiệp, hãy MỞ comment
+                 đoạn <div class="cert-grid">...</div> bên dưới (xóa cặp dấu mở
+                 và đóng comment bao quanh khối này).
+              2. Xóa hoặc comment khối <div class="empty-placeholder-box"> ở trên.
+              3. Trong mỗi <div class="cert-card">, chỉnh sửa:
+                 - Trạng thái: class="cert-status achieved" (Đã đạt) hoặc
+                   class="cert-status in-progress" (Đang học).
+                 - Icon trong .cert-icon (vd: fa-certificate, fa-trophy, fa-graduation-cap).
+                 - Tiêu đề <h4>, tổ chức cấp & năm (.cert-issuer), mô tả <p>.
+                 - Link xác thực / ảnh chứng chỉ (tùy chọn trong .cert-link).
+              4. Muốn thêm nhiều chứng chỉ nữa thì copy thêm khối <div class="cert-card">
+                 và dán vào bên trong <div class="cert-grid">.
+
+            <div class="cert-grid">
+
+                <div class="cert-card">
+                    <div class="cert-status achieved">Achieved</div>
+                    <div class="cert-icon"><i class="fas fa-network-wired"></i></div>
+                    <h4>Cisco CCNA / Network Certification</h4>
+                    <p class="cert-issuer">Cisco Networking Academy &middot; 2026</p>
+                    <p>Routing, switching, VLAN segmentation, and network security fundamentals.</p>
+                    <a class="cert-link" href="https://github.com/leeddinhfthucws000-code" target="_blank" rel="noopener">
+                        <i class="fas fa-arrow-up-right-from-square"></i> Verify Credential
+                    </a>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-status achieved">Achieved</div>
+                    <div class="cert-icon"><i class="fas fa-trophy"></i></div>
+                    <h4>CTF Award / Certificate of Merit</h4>
+                    <p class="cert-issuer">Organization Name &middot; 2026</p>
+                    <p>Recognized for achievement in Digital Forensics / Blue Team competition.</p>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-status in-progress">In Progress</div>
+                    <div class="cert-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h4>Bachelor of Information Security</h4>
+                    <p class="cert-issuer">Academy of Cryptography Techniques (KMA) &middot; Expected 2029</p>
+                    <p>Undergraduate degree in Information Security, Ho Chi Minh City Campus.</p>
+                </div>
+
+            </div>
+            =====================================================================
+            -->
+
         </section>
 
         <!-- ======================================================== -->
         <!-- SECTION 3: ROADMAP & DEVELOPMENT (id="roadmap")          -->
-        <!-- Đã đổi tên từ "Career Roadmap" theo yêu cầu.              -->
-        <!-- Phần A: Career Orientation (timeline 4 giai đoạn)         -->
-        <!-- Phần B: Learning Log & Research Notes (nhật ký học tập)   -->
+        <!-- Thiết kế dành riêng cho:                                 -->
+        <!--   01. CTF Write-ups (bấm vào từng mục để mở link GitHub) -->
+        <!--   02. Learning Log & Knowledge Notes (kiến thức đã học)  -->
+        <!-- Toàn bộ được thêm và quản lý trực tiếp trong code HTML.  -->
         <!-- ======================================================== -->
         <section id="roadmap" class="page-section">
 
-            <!-- Nút quay lại Home -->
             <a href="#" class="back-btn" data-target="home">
                 <i class="fas fa-arrow-left"></i> Back to Home
             </a>
@@ -553,127 +660,145 @@
                 <i class="fas fa-road"></i> Roadmap &amp; Development
             </h2>
 
-            <!-- ----- PHẦN A: CAREER ORIENTATION (Timeline định hướng nghề nghiệp) ----- -->
+            <!-- ==================================================== -->
+            <!-- PHẦN 1: CTF WRITE-UPS                                -->
+            <!-- Khi thêm write-up thật vào đây, người xem có thể     -->
+            <!-- nhấp vào thẻ để xổ ra danh sách đường link GitHub.   -->
+            <!-- ==================================================== -->
             <h3 class="subsection-title">
-                <i class="fas fa-compass"></i> Career Orientation
+                <i class="fas fa-flag"></i> 01 &mdash; CTF Write-ups
             </h3>
 
-            <!-- Timeline dọc: mỗi phase là 1 mốc -->
-            <div class="timeline">
-
-                <!-- ===== PHASE 1: Current - Foundation ===== -->
-                <div class="timeline-item">
-                    <div class="timeline-dot led-glow"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-phase">Phase 1 &mdash; Current</span>
-                        <h4>Foundation</h4>
-                        <p class="timeline-sub">KMA Information Security Student</p>
-                        <p>
-                            Building solid foundations in Computer Networking,
-                            Linux / Windows operating systems, Cryptography, and
-                            hands-on packet &amp; memory analysis.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- ===== PHASE 2: Next Target ===== -->
-                <div class="timeline-item">
-                    <div class="timeline-dot led-glow"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-phase">Phase 2 &mdash; Next Target</span>
-                        <h4>SOC Analyst Intern</h4>
-                        <p class="timeline-sub">Security Operations Center</p>
-                        <p>
-                            Intern at a Security Operations Center, getting familiar
-                            with SIEM platforms, alert triage, and log analysis.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- ===== PHASE 3: Tier 1 & 2 SOC Analyst ===== -->
-                <div class="timeline-item">
-                    <div class="timeline-dot led-glow"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-phase">Phase 3</span>
-                        <h4>Tier 1 &amp; Tier 2 SOC Analyst</h4>
-                        <p class="timeline-sub">Incident Response &amp; Detection</p>
-                        <p>
-                            Advanced incident classification, Root Cause Analysis
-                            (RCA), and optimization of detection rules.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- ===== PHASE 4: Long-term Goal - DFIR Specialist ===== -->
-                <div class="timeline-item">
-                    <div class="timeline-dot led-glow"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-phase">Phase 4 &mdash; Long-term Goal</span>
-                        <h4>DFIR Specialist</h4>
-                        <p class="timeline-sub">Endpoint &amp; Memory Forensics</p>
-                        <p>
-                            Digital forensics and incident response specialist with
-                            deep expertise in endpoint and memory forensics.
-                        </p>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- ----- PHẦN B: LEARNING LOG & RESEARCH NOTES (Nhật ký học tập) ----- -->
-            <h3 class="subsection-title">
-                <i class="fas fa-book-open"></i> Learning Log &amp; Research Notes
-            </h3>
-
-            <!-- Khu vực này dùng để lưu lại quá trình học tập theo từng mốc thời  -->
-            <!-- gian, kèm link bài viết hoặc file tài liệu đính kèm. Hiện tại     -->
-            <!-- chưa có mục nào nên hiển thị khung chờ gọn gàng bên dưới.         -->
+            <!-- LƯU Ý: Khi đã mở comment và thêm write-up thật bên dưới, hãy xóa -->
+            <!-- hoặc comment lại khối .empty-placeholder-box này.                -->
             <div class="empty-placeholder-box">
-                <i class="fas fa-pen-to-square placeholder-icon"></i>
-                <p>No entries yet &mdash; Learning log and research notes will appear here over time.</p>
+                <i class="fas fa-file-code placeholder-icon"></i>
+                <p>No write-ups published yet &mdash; CTF write-ups with clickable GitHub links will be added here.</p>
             </div>
 
             <!--
             =====================================================================
-             MẪU "LEARNING LOG ENTRY" - COPY ĐOẠN CODE DƯỚI ĐÂY RA KHỎI COMMENT
-             MỖI KHI MUỐN GHI LẠI 1 MỐC HỌC TẬP / 1 BÀI NGHIÊN CỨU MỚI
-             Hướng dẫn điền từng phần:
-               - [Date]    : Điền thời gian học, ví dụ "November 2026".
-               - [Title]   : Điền chủ đề đã học, ví dụ "Windows Event Log Basics".
-               - [Summary] : Tóm tắt ngắn gọn 1-2 câu nội dung đã học được,
-                              hoặc kết quả rút ra từ quá trình nghiên cứu.
-               - href      : Dán đường dẫn để mở bài viết / tài liệu, có thể là:
-                              + Link bài viết online, ví dụ:
-                                href="https://yourblog.com/windows-event-log"
-                              + Hoặc đường dẫn tới file đã lưu trong thư mục
-                                assets/notes/, ví dụ:
-                                href="assets/notes/windows-event-log.pdf"
-             Mỗi mục mới là 1 khối <div class="log-entry">, có thể lặp lại và
-             sắp xếp theo thứ tự thời gian mong muốn bên trong <div class="learning-log">.
-            =====================================================================
+            KHUNG MẪU THÊM BÀI WRITE-UP (BẤM VÀO SẼ HIỆN LINK GITHUB)
+            Hướng dẫn sử dụng:
+              1. Khi muốn thêm bài write-up mới, hãy MỞ comment khối
+                 <div class="roadmap-list">...</div> bên dưới (và xóa hộp
+                 empty-placeholder-box ở trên).
+              2. Mỗi bài write-up là 1 khối <article class="roadmap-item">.
+              3. Khi người dùng bấm vào nút <button class="roadmap-trigger">,
+                 JS trong script.js sẽ tự động mở/đóng phần .roadmap-links
+                 chứa các đường link GitHub bạn đã dán trong code!
+              4. Sửa:
+                 - .roadmap-tag: Mảng CTF (vd: Forensics / Network / Crypto)
+                 - .roadmap-date: Ngày / tháng thực hiện (vd: Dec 2026)
+                 - <h4>: Tên bài CTF / chủ đề Write-up
+                 - <p class="roadmap-summary">: Mô tả ngắn cách giải & công cụ
+                 - Các thẻ <a href="https://github.com/...">: Dán link GitHub thật.
 
-            <div class="learning-log">
+            <div class="roadmap-list">
 
-                <div class="log-entry">
-                    <span class="log-date">[Date]</span>
-                    <h4 class="log-title">[Title]</h4>
-                    <p class="log-summary">[Summary]</p>
-                    <a class="log-link" href="link-bai-viet" target="_blank" rel="noopener">
-                        Read More <i class="fas fa-arrow-up-right-from-square"></i>
-                    </a>
-                </div>
+                <article class="roadmap-item">
+                    <button class="roadmap-trigger" type="button" aria-expanded="false">
+                        <div class="roadmap-item-main">
+                            <div class="roadmap-meta">
+                                <span class="roadmap-tag">Digital Forensics</span>
+                                <span class="roadmap-date">Nov 2026</span>
+                            </div>
+                            <h4>[Tên bài CTF] &mdash; Memory / Email / Disk Forensics Write-up</h4>
+                            <p class="roadmap-summary">
+                                Tóm tắt ngắn: phân tích artifact, công cụ đã dùng (Volatility 3, Autopsy, oletools...) và hướng xử lý.
+                            </p>
+                        </div>
+                        <span class="roadmap-toggle-hint">
+                            <i class="fab fa-github"></i> GitHub Links <i class="fas fa-chevron-down chevron-icon"></i>
+                        </span>
+                    </button>
+
+                    <div class="roadmap-links">
+                        <a class="github-resource-link" href="https://github.com/leeddinhfthucws000-code/TEN-REPO" target="_blank" rel="noopener">
+                            <i class="fab fa-github"></i>
+                            <span>Write-up &amp; Analysis Notes on GitHub</span>
+                            <i class="fas fa-arrow-up-right-from-square"></i>
+                        </a>
+                        <a class="github-resource-link" href="https://github.com/leeddinhfthucws000-code/TEN-REPO/tree/main/scripts" target="_blank" rel="noopener">
+                            <i class="fas fa-code"></i>
+                            <span>Solution Script / Artifacts</span>
+                            <i class="fas fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </article>
 
             </div>
+            =====================================================================
             -->
+
+            <!-- ==================================================== -->
+            <!-- PHẦN 2: LEARNING LOG & KNOWLEDGE NOTES               -->
+            <!-- Nơi lưu lại các kiến thức đã học, tài liệu tự tổng   -->
+            <!-- hợp và đường link GitHub tương ứng cho từng chủ đề.  -->
+            <!-- ==================================================== -->
+            <h3 class="subsection-title">
+                <i class="fas fa-book-open"></i> 02 &mdash; Learning Log &amp; Knowledge Notes
+            </h3>
+
+            <!-- LƯU Ý: Khi đã mở comment và thêm mục kiến thức thật bên dưới,     -->
+            <!-- hãy xóa hoặc comment lại khối .empty-placeholder-box này.        -->
+            <div class="empty-placeholder-box">
+                <i class="fas fa-pen-to-square placeholder-icon"></i>
+                <p>No learning notes added yet &mdash; Studied topics and GitHub study repositories will appear here over time.</p>
+            </div>
+
+            <!--
+            =====================================================================
+            KHUNG MẪU THÊM KIẾN THỨC ĐÃ HỌC (BẤM VÀO SẼ HIỆN LINK GITHUB)
+            Hướng dẫn sử dụng:
+              1. Mở comment khối <div class="roadmap-list">...</div> bên dưới
+                 (và xóa hộp empty-placeholder-box ở trên).
+              2. Copy thêm khối <article class="roadmap-item"> mỗi khi bạn hoàn
+                 thành một chủ đề học tập mới (vd: Windows Event Logs, Linux
+                 Privilege Escalation, Wireshark Filters, SOC Playbooks...).
+              3. Dán link GitHub chứa note/tài liệu/lab của bạn vào các thẻ <a>
+                 bên trong <div class="roadmap-links">.
+
+            <div class="roadmap-list">
+
+                <article class="roadmap-item">
+                    <button class="roadmap-trigger" type="button" aria-expanded="false">
+                        <div class="roadmap-item-main">
+                            <div class="roadmap-meta">
+                                <span class="roadmap-tag">Windows Forensics</span>
+                                <span class="roadmap-date">Dec 2026</span>
+                            </div>
+                            <h4>Windows Event Logs &amp; Registry Artifacts Study Notes</h4>
+                            <p class="roadmap-summary">
+                                Tóm tắt kiến thức đã học: các Event ID quan trọng khi điều tra đăng nhập, thực thi tiến trình và persistence.
+                            </p>
+                        </div>
+                        <span class="roadmap-toggle-hint">
+                            <i class="fab fa-github"></i> GitHub Links <i class="fas fa-chevron-down chevron-icon"></i>
+                        </span>
+                    </button>
+
+                    <div class="roadmap-links">
+                        <a class="github-resource-link" href="https://github.com/leeddinhfthucws000-code/TEN-REPO" target="_blank" rel="noopener">
+                            <i class="fab fa-github"></i>
+                            <span>Study Notes Repository on GitHub</span>
+                            <i class="fas fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+            =====================================================================
+            -->
+
         </section>
 
         <!-- ======================================================== -->
         <!-- SECTION 4: CONTACT & CONNECT (id="contact")              -->
-        <!-- Terminal Contact Card + Quick Message Box (FormSubmit)    -->
+        <!-- Giữ nguyên cấu trúc Terminal Contact Card + FormSubmit   -->
         <!-- ======================================================== -->
         <section id="contact" class="page-section">
 
-            <!-- Nút quay lại Home -->
             <a href="#" class="back-btn" data-target="home">
                 <i class="fas fa-arrow-left"></i> Back to Home
             </a>
@@ -684,9 +809,8 @@
 
             <div class="contact-wrapper">
 
-                <!-- ----- TERMINAL CONTACT CARD ----- -->
+                <!-- Terminal Contact Card -->
                 <div class="terminal-card">
-                    <!-- Thanh tiêu đề giả lập terminal -->
                     <div class="terminal-header">
                         <span class="terminal-dot red"></span>
                         <span class="terminal-dot yellow"></span>
@@ -694,10 +818,7 @@
                         <span class="terminal-title">contact@zaboran:~$</span>
                     </div>
 
-                    <!-- Nội dung terminal -->
                     <div class="terminal-body">
-
-                        <!-- Email + nút copy -->
                         <div class="terminal-line">
                             <span class="terminal-prompt">$</span>
                             <span class="terminal-key">email:</span>
@@ -707,7 +828,6 @@
                             </button>
                         </div>
 
-                        <!-- GitHub -->
                         <div class="terminal-line">
                             <span class="terminal-prompt">$</span>
                             <span class="terminal-key">github:</span>
@@ -716,16 +836,12 @@
                             </a>
                         </div>
 
-                        <!-- Dòng "writeup" đã được xóa bỏ hoàn toàn theo yêu cầu -->
-                        <!-- Vị trí -->
                         <div class="terminal-line">
                             <span class="terminal-prompt">$</span>
                             <span class="terminal-key">location:</span>
                             <span class="terminal-value">Ho Chi Minh City, Vietnam</span>
                         </div>
 
-                        <!-- Trạng thái: đã đổi từ "Open for SOC Internship" -->
-                        <!-- sang "Learning & Developing Skills"             -->
                         <div class="terminal-line">
                             <span class="terminal-prompt">$</span>
                             <span class="terminal-key">status:</span>
@@ -733,57 +849,33 @@
                                 <span class="status-dot"></span> Learning &amp; Developing Skills
                             </span>
                         </div>
-
                     </div>
                 </div>
 
-                <!-- ----- QUICK MESSAGE BOX ----- -->
-                <!-- Đã chuyển từ gửi qua mailto: (client-side) sang gửi trực tiếp  -->
-                <!-- lên Gmail qua dịch vụ FormSubmit (server-side, không cần mở   -->
-                <!-- ứng dụng email của người dùng).                                -->
+                <!-- Quick Message Box (gửi thẳng về Gmail qua FormSubmit) -->
                 <div class="message-box">
                     <h3><i class="fas fa-paper-plane"></i> Quick Message</h3>
                     <p class="message-hint">Fill in the fields below and your message will be sent directly.</p>
 
-                    <!--
-                    LƯU Ý QUAN TRỌNG CHO SCRIPT.JS:
-                    Nếu file script.js hiện đang có đoạn code JS bắt sự kiện
-                    "submit" của form #quick-message-form (gọi event.preventDefault()
-                    để tự dựng link mailto:), bạn cần XÓA đoạn code đó đi.
-                    Vì bây giờ form sẽ tự gửi dữ liệu lên FormSubmit bằng đúng cơ chế
-                    POST chuẩn của HTML (thuộc tính action + method bên dưới),
-                    không cần và không nên bị JS can thiệp/chặn lại nữa.
-                    -->
                     <form id="quick-message-form" action="https://formsubmit.co/leeddinhfthucws000@gmail.com" method="POST">
-
-                        <!-- Email người gửi - bắt buộc nhập để bạn có thể trả lời lại -->
                         <div class="form-group">
                             <label for="msg-email">Your Email</label>
                             <input type="email" id="msg-email" name="email" placeholder="your.email@example.com" required>
                         </div>
 
-                        <!-- Tiêu đề email: name="_subject" là cú pháp riêng của    -->
-                        <!-- FormSubmit, giúp email bạn nhận được có đúng tiêu đề    -->
-                        <!-- mà người gửi đã nhập.                                    -->
                         <div class="form-group">
                             <label for="msg-subject">Subject</label>
                             <input type="text" id="msg-subject" name="_subject" placeholder="Topic / Collaboration" required>
                         </div>
 
-                        <!-- Nội dung tin nhắn -->
                         <div class="form-group">
                             <label for="msg-body">Message</label>
                             <textarea id="msg-body" name="message" rows="4" placeholder="Write your message here..." required></textarea>
                         </div>
 
-                        <!-- Cấu hình ẩn của FormSubmit:                             -->
-                        <!-- _captcha=false  -> tắt bước xác nhận captcha khi gửi     -->
-                        <!-- _template=table -> định dạng email nhận được dạng bảng,  -->
-                        <!--                    dễ đọc hơn thay vì văn bản thô        -->
                         <input type="hidden" name="_captcha" value="false">
                         <input type="hidden" name="_template" value="table">
 
-                        <!-- Nút gửi: form sẽ POST thẳng lên FormSubmit, không cần JS -->
                         <button type="submit" class="btn-primary">
                             <i class="fas fa-envelope-open-text"></i> Send via Email
                         </button>
@@ -796,7 +888,7 @@
     </main>
 
     <!-- ============================================================ -->
-    <!-- FOOTER: Chân trang                                           -->
+    <!-- FOOTER: CHÂN TRANG                                           -->
     <!-- ============================================================ -->
     <footer class="footer">
         <p>&copy; <span id="current-year"></span> ZaborAn &mdash; Le Dinh Thuc. All rights reserved.</p>
@@ -806,8 +898,7 @@
     </footer>
 
     <!-- ============================================================ -->
-    <!-- TOAST THÔNG BÁO: Hiện khi copy email thành công              -->
-    <!-- JS sẽ thêm class "show" để hiển thị                          -->
+    <!-- TOAST THÔNG BÁO: HIỆN KHI COPY EMAIL HOẶC BÁO LỖI FORM       -->
     <!-- ============================================================ -->
     <div id="toast" class="toast" role="status" aria-live="polite">
         <i class="fas fa-check-circle"></i> <span id="toast-message">Copied!</span>

@@ -1,79 +1,58 @@
 /* ================================================================== */
-/*  ZABORAN — CYBERSECURITY PORTFOLIO                                  */
-/*  File: script.js                                                    */
-/*  Toàn bộ chú thích trong file này viết bằng Tiếng Việt, giải thích   */
-/*  rõ mục đích + cách hoạt động của từng khối code.                    */
-/*                                                                      */
-/*  LƯU Ý: file này được load bằng <script src="script.js" defer>      */
-/*  trong index.html, nên tại thời điểm các dòng code bên dưới chạy,   */
-/*  toàn bộ DOM đã được trình duyệt parse xong -> có thể truy vấn       */
-/*  phần tử (document.querySelector...) ngay mà KHÔNG cần bọc thêm     */
-/*  sự kiện "DOMContentLoaded".                                        */
+/*  ZABORAN — CYBERSECURITY PORTFOLIO                                 */
+/*  File: script.js                                                   */
+/*  Toàn bộ chú thích trong file này viết bằng Tiếng Việt để dễ hiểu  */
+/*  cách hoạt động và dễ chỉnh sửa về sau.                            */
+/*                                                                    */
+/*  LƯU Ý: File được load bằng <script src="script.js" defer> nên     */
+/*  DOM đã sẵn sàng khi script chạy, không cần bọc DOMContentLoaded.  */
 /* ================================================================== */
 
 
 /* ================================================================== */
-/*  1. HỆ THỐNG CHUYỂN ĐỔI SECTION                                     */
-/*  (Home / Projects & Achievements / Roadmap & Development / Contact) */
+/*  1. HỆ THỐNG CHUYỂN ĐỔI SECTION (SPA NAVIGATION)                    */
 /* ================================================================== */
 
 /**
- * Chuyển trang sang đúng section có id = targetId, đồng thời:
- *   - Ẩn hết các section còn lại (bỏ class "active")
- *   - Cập nhật trạng thái "active" cho link tương ứng trên Navbar
- *   - Cuộn mượt (smooth scroll) lên đầu trang
+ * Chuyển hiển thị sang section có id = targetId:
+ *   - Ẩn tất cả section khác, chỉ gắn class "active" cho section đích
+ *   - Cập nhật trạng thái gạch chân "active" trên Navbar
+ *   - Cuộn mượt về đầu trang
  *
- * @param {string} targetId - id của section muốn hiển thị
- *                            ("home" | "projects" | "roadmap" | "contact")
+ * @param {string} targetId - "home" | "projects" | "roadmap" | "contact"
  */
 function switchSection(targetId) {
-    // Chỉ section có id trùng targetId mới được gắn class "active"
-    // (CSS trong style.css đã quy định .page-section.active { display: block })
     document.querySelectorAll('.page-section').forEach(function (section) {
         section.classList.toggle('active', section.id === targetId);
     });
 
-    // Đồng bộ trạng thái "đang chọn" trên thanh Navbar
     document.querySelectorAll('.nav-link[data-target]').forEach(function (link) {
         link.classList.toggle('active', link.dataset.target === targetId);
     });
 
-    // Luôn cuộn mượt lên đầu trang mỗi khi chuyển sang section mới,
-    // tránh tình trạng người dùng đang cuộn dở section cũ rồi bị "rớt"
-    // giữa chừng ở section mới.
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 /**
- * Gắn sự kiện click cho TẤT CẢ các phần tử có thể dùng để điều hướng:
- *   - Link trên Navbar (data-target)
- *   - Logo thương hiệu "ZaborAn" trên Navbar (data-target)
- *   - Nút "Back to Home" ở 3 section con (data-target)
- *   - 3 thẻ preview ở trang Home (data-goto)
- *   - Logo nổi cố định góc dưới bên phải (#floating-logo)
+ * Gắn sự kiện click cho các phần tử điều hướng:
+ *   - Link trên Navbar / logo thương hiệu / nút Back to Home ([data-target])
+ *   - 3 thẻ preview ở cuối trang Home ([data-goto])
+ *   - Logo nổi cố định ở góc dưới bên phải (#floating-logo)
  */
 function initNavigation() {
-    // Nhóm 1: mọi phần tử dùng chung thuộc tính data-target
-    // (nav-link, brand logo, back-btn đều thuộc nhóm này)
     document.querySelectorAll('[data-target]').forEach(function (element) {
         element.addEventListener('click', function (event) {
-            // Các phần tử này đều là thẻ <a href="#">, phải preventDefault
-            // để tránh trình duyệt nhảy lên đầu trang kèm dấu "#" trên URL
             event.preventDefault();
             switchSection(element.dataset.target);
         });
     });
 
-    // Nhóm 2: 3 thẻ preview ở Home dùng thuộc tính data-goto (không phải thẻ <a>)
     document.querySelectorAll('.preview-card[data-goto]').forEach(function (card) {
         card.addEventListener('click', function () {
             switchSection(card.dataset.goto);
         });
     });
 
-    // Nhóm 3: logo nổi cố định góc dưới bên phải -> luôn luôn về Home
-    // (phần tử này không có data-target riêng vì chức năng của nó cố định,
-    // không bao giờ đổi sang section khác)
     var floatingLogo = document.getElementById('floating-logo');
     if (floatingLogo) {
         floatingLogo.addEventListener('click', function (event) {
@@ -85,119 +64,226 @@ function initNavigation() {
 
 
 /* ================================================================== */
-/*  2. HIỆU ỨNG NỀN "MẠCH ĐIỆN TỬ" TRÊN CANVAS (#circuit-bg)           */
-/*                                                                      */
-/*  Nguyên lý hoạt động:                                                */
-/*    - Tạo ra 1 tập hợp các "nút mạch" (node) nằm rải rác, mỗi nút     */
-/*      tự di chuyển chậm rãi theo 1 vận tốc ngẫu nhiên.                */
-/*    - Ở mỗi khung hình (frame), nếu 2 nút nằm đủ gần nhau thì vẽ 1    */
-/*      đường nối mờ giữa chúng -> tạo cảm giác giống sơ đồ mạch PCB    */
-/*      đang "chạy" trên nền đen.                                      */
-/*    - Toàn bộ dùng tông màu trắng/xám để khớp với theme LED của       */
-/*      trang (không dùng màu sắc sặc sỡ).                             */
+/*  2. HIỆU ỨNG NỀN MẠCH ĐIỆN TỬ PCB & ĐÈN LED CHẠY DÂY (#circuit-bg) */
+/*                                                                    */
+/*  Khôi phục đúng phong cách bản đầu tiên:                           */
+/*    - Các đường dây mạch vuông góc 90 độ trên lưới (không phải sao) */
+/*    - Nút giao (node) ở các khúc cua của dây mạch                   */
+/*    - Các xung đèn LED trắng phát sáng + đuôi mờ chạy dọc theo dây  */
 /* ================================================================== */
 function initCircuitBackground() {
     var canvas = document.getElementById('circuit-bg');
     if (!canvas) return;
 
     var ctx = canvas.getContext('2d');
-    var width, height, nodes;
+    var width = 0;
+    var height = 0;
+    var traces = [];
+    var pulses = [];
 
-    // Các thông số điều chỉnh hiệu ứng - gom lại 1 chỗ cho dễ tinh chỉnh sau này
     var CONFIG = {
-        nodeCount: 70,        // Số lượng nút mạch trên màn hình lớn (desktop)
-        maxDistance: 150,     // Khoảng cách tối đa (px) để 2 nút được nối đường
-        nodeSpeed: 0.25,      // Tốc độ trôi của mỗi nút mạch
-        nodeRadius: 1.6       // Bán kính chấm tròn vẽ tại mỗi nút
+        gridSize: 80,                                // Kích thước mỗi ô lưới mạch (px)
+        traceCount: 16,                              // Số lượng đường mạch trên desktop
+        pulseCount: 12,                              // Số xung LED chạy đồng thời
+        pulseSpeed: 0.75,                            // Tốc độ chạy của xung LED (px/frame)
+        traceColor: 'rgba(42, 45, 52, 0.65)',        // Màu dây mạch xám tối
+        nodeColor: 'rgba(82, 86, 96, 0.8)',          // Màu chấm nút giao trên dây
+        pulseColor: 'rgba(255, 255, 255, 0.55)',     // Tâm xung LED trắng sáng
+        pulseGlow: 'rgba(255, 255, 255, 0.14)',      // Quầng sáng LED quanh xung
+        trailColor: 'rgba(228, 228, 231, 0.14)'      // Vệt sáng kéo dài phía sau xung
     };
 
-    // Tính lại kích thước canvas cho khớp đúng với kích thước cửa sổ hiện tại
+    /**
+     * Cập nhật kích thước canvas khớp cửa sổ hiện tại và dựng lại mạng dây mạch.
+     */
     function resizeCanvas() {
         width = canvas.width = window.innerWidth;
         height = canvas.height = window.innerHeight;
+        buildTraces();
+        buildPulses();
     }
 
-    // Sinh ngẫu nhiên vị trí + vận tốc ban đầu cho từng nút mạch.
-    // Trên màn hình nhỏ (mobile) giảm bớt số lượng nút để đỡ giật lag.
-    function createNodes() {
-        var count = width < 640 ? Math.floor(CONFIG.nodeCount / 2.5) : CONFIG.nodeCount;
-        nodes = [];
+    /**
+     * Tạo các đường dây mạch đi theo hướng ngang/dọc vuông góc 90 độ trên lưới.
+     */
+    function buildTraces() {
+        traces = [];
+        var cols = Math.max(1, Math.ceil(width / CONFIG.gridSize));
+        var rows = Math.max(1, Math.ceil(height / CONFIG.gridSize));
+        var count = width < 640 ? Math.floor(CONFIG.traceCount * 0.65) : CONFIG.traceCount;
+
         for (var i = 0; i < count; i++) {
-            nodes.push({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                vx: (Math.random() - 0.5) * CONFIG.nodeSpeed,
-                vy: (Math.random() - 0.5) * CONFIG.nodeSpeed
+            var x = Math.floor(Math.random() * cols) * CONFIG.gridSize;
+            var y = Math.floor(Math.random() * rows) * CONFIG.gridSize;
+            var segments = 3 + Math.floor(Math.random() * 4);
+            var points = [{ x: x, y: y }];
+
+            // Đi xen kẽ hướng ngang / dọc để tạo các góc cua vuông 90 độ chuẩn PCB
+            var horizontal = Math.random() > 0.5;
+            for (var s = 0; s < segments; s++) {
+                var step = (1 + Math.floor(Math.random() * 3)) * CONFIG.gridSize;
+                var dir = Math.random() > 0.5 ? 1 : -1;
+
+                if (horizontal) {
+                    x += step * dir;
+                } else {
+                    y += step * dir;
+                }
+
+                x = Math.max(0, Math.min(width, x));
+                y = Math.max(0, Math.min(height, y));
+
+                var last = points[points.length - 1];
+                if (x !== last.x || y !== last.y) {
+                    points.push({ x: x, y: y });
+                }
+                horizontal = !horizontal;
+            }
+
+            if (points.length >= 2) {
+                traces.push(points);
+            }
+        }
+    }
+
+    /**
+     * Khởi tạo các xung LED gắn lên các đường mạch vừa tạo.
+     */
+    function buildPulses() {
+        pulses = [];
+        if (traces.length === 0) return;
+
+        var count = width < 640 ? Math.floor(CONFIG.pulseCount * 0.65) : CONFIG.pulseCount;
+        for (var i = 0; i < count; i++) {
+            pulses.push({
+                traceIndex: Math.floor(Math.random() * traces.length),
+                segmentIndex: 0,
+                progress: 0,
+                speed: CONFIG.pulseSpeed * (0.75 + Math.random() * 0.55),
+                delay: Math.random() * 140
             });
         }
     }
 
-    // Cập nhật vị trí từng nút; nút nào chạm biên màn hình thì "dội ngược" lại
-    function updateNodes() {
-        nodes.forEach(function (node) {
-            node.x += node.vx;
-            node.y += node.vy;
+    /**
+     * Tính tọa độ hiện tại của một xung LED trên đoạn dây nó đang đi qua.
+     */
+    function getPulsePosition(pulse) {
+        var trace = traces[pulse.traceIndex];
+        if (!trace || pulse.segmentIndex >= trace.length - 1) return null;
 
-            if (node.x <= 0 || node.x >= width) node.vx *= -1;
-            if (node.y <= 0 || node.y >= height) node.vy *= -1;
-        });
+        var start = trace[pulse.segmentIndex];
+        var end = trace[pulse.segmentIndex + 1];
+
+        return {
+            x: start.x + (end.x - start.x) * pulse.progress,
+            y: start.y + (end.y - start.y) * pulse.progress,
+            start: start,
+            end: end
+        };
     }
 
-    // Vẽ lại toàn bộ khung hình: đường nối trước, chấm nút sau (để chấm nổi lên trên)
-    function drawFrame() {
-        ctx.clearRect(0, 0, width, height);
+    /**
+     * Vẽ lớp dây mạch tĩnh + các điểm nút giao.
+     */
+    function drawTraces() {
+        ctx.strokeStyle = CONFIG.traceColor;
+        ctx.lineWidth = 1.25;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
 
-        for (var i = 0; i < nodes.length; i++) {
-            for (var j = i + 1; j < nodes.length; j++) {
-                var dx = nodes[i].x - nodes[j].x;
-                var dy = nodes[i].y - nodes[j].y;
-                var distance = Math.sqrt(dx * dx + dy * dy);
-
-                if (distance < CONFIG.maxDistance) {
-                    // 2 nút càng gần nhau thì đường nối càng rõ (opacity càng cao)
-                    var opacity = (1 - distance / CONFIG.maxDistance) * 0.35;
-                    ctx.strokeStyle = 'rgba(160, 160, 168, ' + opacity + ')';
-                    ctx.lineWidth = 1;
-                    ctx.beginPath();
-                    ctx.moveTo(nodes[i].x, nodes[i].y);
-                    ctx.lineTo(nodes[j].x, nodes[j].y);
-                    ctx.stroke();
-                }
-            }
-        }
-
-        ctx.fillStyle = 'rgba(228, 228, 231, 0.6)'; // Trùng màu --led-color trong style.css
-        nodes.forEach(function (node) {
+        traces.forEach(function (points) {
             ctx.beginPath();
-            ctx.arc(node.x, node.y, CONFIG.nodeRadius, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.moveTo(points[0].x, points[0].y);
+            for (var i = 1; i < points.length; i++) {
+                ctx.lineTo(points[i].x, points[i].y);
+            }
+            ctx.stroke();
+
+            ctx.fillStyle = CONFIG.nodeColor;
+            points.forEach(function (p) {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2);
+                ctx.fill();
+            });
         });
     }
 
-    // Vòng lặp animation chạy liên tục bằng requestAnimationFrame
-    // (mượt hơn setInterval vì được trình duyệt đồng bộ theo khung hình)
-    function animate() {
-        updateNodes();
-        drawFrame();
-        requestAnimationFrame(animate);
+    /**
+     * Cập nhật vị trí và vẽ các xung LED phát sáng chạy dọc theo dây mạch.
+     */
+    function updateAndDrawPulses() {
+        pulses.forEach(function (pulse) {
+            if (pulse.delay > 0) {
+                pulse.delay -= 1;
+                return;
+            }
+
+            var pos = getPulsePosition(pulse);
+            if (!pos) {
+                pulse.traceIndex = Math.floor(Math.random() * traces.length);
+                pulse.segmentIndex = 0;
+                pulse.progress = 0;
+                pulse.delay = Math.random() * 90;
+                return;
+            }
+
+            // Vệt sáng kéo dài phía sau xung LED
+            var trailStart = Math.max(0, pulse.progress - 0.18);
+            var tx = pos.start.x + (pos.end.x - pos.start.x) * trailStart;
+            var ty = pos.start.y + (pos.end.y - pos.start.y) * trailStart;
+
+            ctx.strokeStyle = CONFIG.trailColor;
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.moveTo(tx, ty);
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+
+            // Quầng sáng LED mờ
+            ctx.fillStyle = CONFIG.pulseGlow;
+            ctx.beginPath();
+            ctx.arc(pos.x, pos.y, 8, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Tâm điểm LED trắng sáng
+            ctx.fillStyle = CONFIG.pulseColor;
+            ctx.beginPath();
+            ctx.arc(pos.x, pos.y, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Tiến lên dọc theo đoạn dây hiện tại
+            var segLength = Math.hypot(pos.end.x - pos.start.x, pos.end.y - pos.start.y);
+            var stepProgress = segLength > 0 ? (pulse.speed / segLength) : 1;
+            pulse.progress += stepProgress;
+
+            if (pulse.progress >= 1) {
+                pulse.progress = 0;
+                pulse.segmentIndex += 1;
+            }
+        });
+    }
+
+    function render() {
+        ctx.clearRect(0, 0, width, height);
+        drawTraces();
+        updateAndDrawPulses();
+        requestAnimationFrame(render);
     }
 
     resizeCanvas();
-    createNodes();
-    animate();
+    render();
 
-    // Khi người dùng resize cửa sổ: tính lại kích thước + tạo lại nút cho phù hợp
+    var resizeTimer = null;
     window.addEventListener('resize', function () {
-        resizeCanvas();
-        createNodes();
+        if (resizeTimer) clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(resizeCanvas, 180);
     });
 }
 
 
 /* ================================================================== */
 /*  3. HIỆU ỨNG GÕ CHỮ ĐỘNG (#typing-role)                             */
-/*  Lần lượt gõ ra từng vai trò trong mảng ROLES, dừng lại 1 chút,      */
-/*  xoá đi rồi chuyển sang vai trò kế tiếp, lặp vô hạn.                 */
 /* ================================================================== */
 function initTypingEffect() {
     var el = document.getElementById('typing-role');
@@ -210,14 +296,14 @@ function initTypingEffect() {
         'KMA Information Security Student'
     ];
 
-    var TYPE_SPEED = 80;     // Tốc độ gõ từng ký tự (ms/ký tự)
-    var DELETE_SPEED = 45;   // Tốc độ xoá từng ký tự (ms/ký tự) - xoá nhanh hơn gõ
-    var HOLD_TIME = 1800;    // Thời gian giữ nguyên chuỗi sau khi gõ xong (ms)
-    var PAUSE_BEFORE_NEXT = 400; // Thời gian nghỉ trước khi gõ chuỗi tiếp theo (ms)
+    var TYPE_SPEED = 80;
+    var DELETE_SPEED = 45;
+    var HOLD_TIME = 1800;
+    var PAUSE_BEFORE_NEXT = 400;
 
-    var roleIndex = 0;       // Đang ở vai trò thứ mấy trong mảng ROLES
-    var charIndex = 0;       // Đang gõ/xoá tới ký tự thứ mấy
-    var isDeleting = false;  // true = đang ở pha xoá chữ, false = đang ở pha gõ chữ
+    var roleIndex = 0;
+    var charIndex = 0;
+    var isDeleting = false;
 
     function tick() {
         var currentRole = ROLES[roleIndex];
@@ -234,11 +320,9 @@ function initTypingEffect() {
         el.textContent = currentRole.substring(0, charIndex);
 
         if (!isDeleting && charIndex === currentRole.length) {
-            // Gõ xong trọn vẹn 1 vai trò -> giữ nguyên 1 lúc rồi mới bắt đầu xoá
             isDeleting = true;
             delay = HOLD_TIME;
         } else if (isDeleting && charIndex === 0) {
-            // Xoá xong -> chuyển sang vai trò kế tiếp (hết mảng thì quay lại đầu)
             isDeleting = false;
             roleIndex = (roleIndex + 1) % ROLES.length;
             delay = PAUSE_BEFORE_NEXT;
@@ -252,33 +336,18 @@ function initTypingEffect() {
 
 
 /* ================================================================== */
-/*  4. BỘ LỌC DỰ ÁN (#project-filter)                                  */
-/*  Bấm vào 1 nút lọc (All / DFIR & Forensics / Network & System /      */
-/*  Cryptography) sẽ chỉ hiện các .project-card có data-category        */
-/*  tương ứng, ẩn các thẻ còn lại.                                       */
+/*  4. BẤM ĐỂ MỞ / ĐÓNG LINK GITHUB TRONG ROADMAP & DEVELOPMENT        */
+/*  Khi người dùng thêm các khối .roadmap-item vào code HTML, bấm vào  */
+/*  .roadmap-trigger sẽ tự động xổ ra hoặc thu gọn phần link GitHub.   */
 /* ================================================================== */
-function initProjectFilter() {
-    var filterBar = document.getElementById('project-filter');
-    if (!filterBar) return;
+function initRoadmapLinks() {
+    document.querySelectorAll('.roadmap-trigger').forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+            var item = trigger.closest('.roadmap-item');
+            if (!item) return;
 
-    var filterButtons = filterBar.querySelectorAll('.filter-btn');
-    var projectCards = document.querySelectorAll('.project-card');
-
-    filterButtons.forEach(function (button) {
-        button.addEventListener('click', function () {
-            var filterValue = button.dataset.filter;
-
-            // Chỉ nút vừa bấm mới được gắn class "active"
-            filterButtons.forEach(function (btn) {
-                btn.classList.remove('active');
-            });
-            button.classList.add('active');
-
-            // "all" thì hiện hết, còn lại thì so khớp đúng data-category
-            projectCards.forEach(function (card) {
-                var matches = filterValue === 'all' || card.dataset.category === filterValue;
-                card.style.display = matches ? '' : 'none';
-            });
+            var isOpen = item.classList.toggle('open');
+            trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         });
     });
 }
@@ -289,13 +358,8 @@ function initProjectFilter() {
 /* ================================================================== */
 
 var EMAIL_ADDRESS = 'leeddinhfthucws000@gmail.com';
-var toastHideTimer = null; // Lưu lại timeout đang chờ ẩn toast, để có thể huỷ khi cần
+var toastHideTimer = null;
 
-/**
- * Hiện khung thông báo Toast ở góc dưới bên trái với nội dung tuỳ ý,
- * tự động ẩn đi sau 2.5 giây.
- * @param {string} message - Nội dung muốn hiển thị trong Toast
- */
 function showToast(message) {
     var toast = document.getElementById('toast');
     var toastMessage = document.getElementById('toast-message');
@@ -304,23 +368,15 @@ function showToast(message) {
     toastMessage.textContent = message;
     toast.classList.add('show');
 
-    // Nếu người dùng bấm copy liên tục nhiều lần, huỷ timer cũ để tránh
-    // toast bị ẩn đi ngay sau khi vừa đổi sang nội dung mới nhất
     clearTimeout(toastHideTimer);
     toastHideTimer = setTimeout(function () {
         toast.classList.remove('show');
     }, 2500);
 }
 
-/**
- * Cách copy văn bản dự phòng, dùng khi trình duyệt không hỗ trợ
- * (hoặc không cho phép) Clipboard API hiện đại (navigator.clipboard).
- * @param {string} text - Văn bản cần copy vào clipboard
- */
 function fallbackCopyText(text) {
     var tempInput = document.createElement('textarea');
     tempInput.value = text;
-    // Đưa ra ngoài màn hình để người dùng không nhìn thấy ô nhập tạm này
     tempInput.style.position = 'fixed';
     tempInput.style.opacity = '0';
     document.body.appendChild(tempInput);
@@ -330,20 +386,11 @@ function fallbackCopyText(text) {
     document.body.removeChild(tempInput);
 }
 
-/**
- * Gắn sự kiện copy email cho cả 2 nút:
- *   - #copy-email-btn  (nằm trong Terminal Card ở trang Contact)
- *   - #copy-email-mini (nằm trong thẻ preview Contact ở trang Home)
- */
 function initCopyEmail() {
     var buttons = document.querySelectorAll('#copy-email-btn, #copy-email-mini');
 
     buttons.forEach(function (button) {
         button.addEventListener('click', function (event) {
-            // #copy-email-mini nằm LỒNG BÊN TRONG 1 .preview-card (thẻ này có
-            // sự kiện click riêng để chuyển section) -> phải chặn sự kiện lan
-            // lên thẻ cha, nếu không mỗi lần bấm Copy Email sẽ vô tình bị
-            // điều hướng sang section khác.
             event.stopPropagation();
 
             if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -352,12 +399,10 @@ function initCopyEmail() {
                         showToast('Email copied to clipboard!');
                     })
                     .catch(function () {
-                        // Trình duyệt chặn quyền truy cập clipboard -> dùng cách dự phòng
                         fallbackCopyText(EMAIL_ADDRESS);
                         showToast('Email copied to clipboard!');
                     });
             } else {
-                // Môi trường không có Clipboard API (trình duyệt cũ, hoặc chạy qua http)
                 fallbackCopyText(EMAIL_ADDRESS);
                 showToast('Email copied to clipboard!');
             }
@@ -367,7 +412,7 @@ function initCopyEmail() {
 
 
 /* ================================================================== */
-/*  6. TỰ ĐỘNG CẬP NHẬT NĂM HIỆN TẠI Ở FOOTER (#current-year)          */
+/*  6. CẬP NHẬT NĂM HIỆN TẠI Ở FOOTER (#current-year)                  */
 /* ================================================================== */
 function initCurrentYear() {
     var yearEl = document.getElementById('current-year');
@@ -378,8 +423,7 @@ function initCurrentYear() {
 
 
 /* ================================================================== */
-/*  7. PHÍM TẮT CHUYỂN SECTION BẰNG BÀN PHÍM (1 / 2 / 3 / 4)           */
-/*     1 -> Home | 2 -> Projects | 3 -> Roadmap | 4 -> Contact          */
+/*  7. PHÍM TẮT CHUYỂN SECTION (1 / 2 / 3 / 4)                         */
 /* ================================================================== */
 function initKeyboardShortcuts() {
     var SHORTCUT_MAP = {
@@ -390,9 +434,6 @@ function initKeyboardShortcuts() {
     };
 
     document.addEventListener('keydown', function (event) {
-        // Nếu người dùng đang gõ chữ trong 1 ô input/textarea (vd: form Quick
-        // Message) thì bỏ qua, tránh việc gõ số "1", "2"... trong nội dung tin
-        // nhắn bị hiểu nhầm thành phím tắt chuyển trang.
         var activeTag = document.activeElement ? document.activeElement.tagName : '';
         if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
 
@@ -405,19 +446,7 @@ function initKeyboardShortcuts() {
 
 
 /* ================================================================== */
-/*  8. FORM QUICK MESSAGE (#quick-message-form)                        */
-/*                                                                      */
-/*  THAY ĐỔI QUAN TRỌNG SO VỚI BẢN TRƯỚC:                               */
-/*  Bản cũ dùng event.preventDefault() để chặn hẳn hành vi submit mặc   */
-/*  định của form, rồi tự dựng 1 link "mailto:..." và mở ứng dụng email */
-/*  trên máy người dùng. Cách này đã được GỠ BỎ HOÀN TOÀN.              */
-/*                                                                      */
-/*  Bây giờ form có action="https://formsubmit.co/..." + method="POST" */
-/*  được khai báo sẵn ngay trong thẻ <form> ở index.html, nên chỉ cần   */
-/*  để trình duyệt tự submit bình thường (gửi POST request thật sự lên  */
-/*  FormSubmit, rồi FormSubmit sẽ forward nội dung vào email của bạn).  */
-/*  Script ở đây CHỈ làm đúng 1 việc: kiểm tra dữ liệu rỗng cơ bản       */
-/*  trước khi submit, để không gửi đi 1 request trống không cần thiết.  */
+/*  8. FORM QUICK MESSAGE (#quick-message-form - FORMSUBMIT)           */
 /* ================================================================== */
 function initQuickMessageForm() {
     var form = document.getElementById('quick-message-form');
@@ -434,28 +463,21 @@ function initQuickMessageForm() {
             !bodyField.value.trim();
 
         if (isMissingData) {
-            // Còn trường trống -> chặn submit lần này, báo cho người dùng biết
-            // bằng toast thay vì để trình duyệt tự hiện thông báo mặc định.
             event.preventDefault();
             showToast('Please fill in all fields before sending.');
             return;
         }
-
-        // Dữ liệu hợp lệ -> KHÔNG gọi preventDefault(), để trình duyệt tự
-        // submit request POST thật sự tới FormSubmit như cấu hình trong HTML.
     });
 }
 
 
 /* ================================================================== */
-/*  KHỞI CHẠY TOÀN BỘ TÍNH NĂNG NGAY KHI SCRIPT ĐƯỢC LOAD              */
-/*  (đã giải thích ở đầu file: script có "defer" nên DOM chắc chắn đã  */
-/*  sẵn sàng tại thời điểm các dòng gọi hàm bên dưới được thực thi)     */
+/*  KHỞI CHẠY TOÀN BỘ TÍNH NĂNG                                        */
 /* ================================================================== */
 initNavigation();
 initCircuitBackground();
 initTypingEffect();
-initProjectFilter();
+initRoadmapLinks();
 initCopyEmail();
 initCurrentYear();
 initKeyboardShortcuts();
