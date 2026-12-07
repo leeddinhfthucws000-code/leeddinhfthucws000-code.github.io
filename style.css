@@ -1452,6 +1452,19 @@ img {
             box-shadow: var(--led-glow-sm);
         }
 
+        /* Giữ nền tối #0a0b0d + chữ trắng khi trình duyệt tự động điền (autofill) */
+        .form-group input:-webkit-autofill,
+        .form-group input:-webkit-autofill:hover,
+        .form-group input:-webkit-autofill:focus,
+        .form-group textarea:-webkit-autofill,
+        .form-group textarea:-webkit-autofill:hover,
+        .form-group textarea:-webkit-autofill:focus {
+            -webkit-text-fill-color: var(--text-primary);
+            -webkit-box-shadow: 0 0 0 1000px #0a0b0d inset;
+            transition: background-color 5000s ease-in-out 0s;
+            caret-color: var(--text-primary);
+        }
+
 .btn-primary {
     display: inline-flex;
     align-items: center;
@@ -1463,13 +1476,71 @@ img {
     color: var(--text-primary);
     font-family: var(--font-mono);
     font-size: 0.9rem;
-    transition: background var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+    transition: background var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast);
 }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
         background: var(--led-color);
         color: var(--bg-color);
         box-shadow: var(--led-glow-lg);
+    }
+
+    .btn-primary:disabled {
+        opacity: 0.65;
+        cursor: wait;
+    }
+
+/* Khung gửi mail dự phòng 1-click (Gmail Web / Mail App) khi server trung gian lỗi */
+.mail-fallback-box {
+    margin-top: 18px;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    animation: fadeInSection 0.3s ease;
+}
+
+    .mail-fallback-box[hidden] {
+        display: none;
+    }
+
+.mail-fallback-text {
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
+    .mail-fallback-text i {
+        color: var(--accent-amber);
+        margin-right: 6px;
+    }
+
+.fallback-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.btn-fallback {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-primary);
+    background: #0a0b0d;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast), color var(--transition-fast);
+}
+
+    .btn-fallback:hover {
+        border-color: var(--led-color);
+        box-shadow: var(--led-glow-sm);
     }
 
 

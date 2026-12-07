@@ -446,27 +446,177 @@ function initKeyboardShortcuts() {
 
 
 /* ================================================================== */
-/*  8. FORM QUICK MESSAGE (#quick-message-form - FORMSUBMIT)           */
+/*  8. FORM QUICK MESSAGE (#quick-message-form)                        */
+/*  Gửi ngầm qua fetch() để người xem KHÔNG bị chuyển sang trang lỗi   */
+/*  521 khi server trung gian (FormSubmit) gặp sự cố.                  */
+/*                                                                    */
+/*  TÙY CHỌN NÂNG CẤP (KHÔNG BẮT BUỘC):                                */
+/*  Nếu muốn gửi ngầm 100% qua Web3Forms (ổn định hơn FormSubmit),     */
+/*  vào https://web3forms.com nhập email để lấy mã Access Key miễn phí */
+/*  rồi dán vào biến WEB3FORMS_ACCESS_KEY bên dưới.                    */
+/*  Nếu để trống (''), web sẽ thử gửi ngầm qua FormSubmit AJAX trước,  */
+/*  và nếu server bảo trì / lỗi 521 thì tự bật 2 nút gửi nhanh 1-click */
+/*  qua Gmail Web hoặc ứng dụng Mail đã điền sẵn toàn bộ nội dung.     */
 /* ================================================================== */
+var WEB3FORMS_ACCESS_KEY = '';
+
 function initQuickMessageForm() {
     var form = document.getElementById('quick-message-form');
     if (!form) return;
 
+    var emailField = document.getElementById('msg-email');
+    var subjectField = document.getElementById('msg-subject');
+    var bodyField = document.getElementById('msg-body');
+    var submitBtn = document.getElementById('send-msg-btn');
+    var fallbackBox = document.getElementById('mail-fallback-box');
+    var gmailLink = document.getElementById('fallback-gmail-link');
+    var mailtoLink = document.getElementById('fallback-mailto-link');
+
+    /**
+     * Tạo sẵn đường dẫn mở trực tiếp khung soạn thư Gmail Web & Mail App
+     * với đầy đủ người nhận, tiêu đề và nội dung người dùng vừa gõ.
+     */
+    function updateFallbackLinks() {
+        var sender = emailField ? emailField.value.trim() : '';
+        var subject = subjectField ? subjectField.value.trim() : '';
+        var body = bodyField ? bodyField.value.trim() : '';
+
+        var formattedSubject = '[Portfolio] ' + (subject || 'New Message');
+        var formattedBody = (sender ? 'Sender Email: ' + sender + '\n\n' : '') + body;
+
+        var encodedTo = encodeURIComponent(EMAIL_ADDRESS);
+        var encodedSubject = encodeURIComponent(formattedSubject);
+        var encodedBody = encodeURIComponent(formattedBody);
+
+        if (gmailLink) {
+            gmailLink.href =
+                'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodedTo +
+                '&su=' + encodedSubject +
+                '&body=' + encodedBody;
+        }
+
+        if (mailtoLink) {
+            mailtoLink.href =
+                'mailto:' + EMAIL_ADDRESS +
+                '?subject=' + encodedSubject +
+                '&body=' + encodedBody;
+        }
+    }
+
+    // Luôn đồng bộ nội dung vào 2 nút dự phòng khi người dùng sửa lại chữ
+    [emailField, subjectField, bodyField].forEach(function (field) {
+        if (!field) return;
+        field.addEventListener('input', function () {
+            if (fallbackBox && !fallbackBox.hidden) {
+                updateFallbackLinks();
+            }
+        });
+    });
+
+    [gmailLink, mailtoLink].forEach(function (link) {
+        if (!link) return;
+        link.addEventListener('click', function () {
+            updateFallbackLinks();
+            showToast('Opening pre-filled email composer...');
+        });
+    });
+
     form.addEventListener('submit', function (event) {
-        var emailField = form.querySelector('#msg-email');
-        var subjectField = form.querySelector('#msg-subject');
-        var bodyField = form.querySelector('#msg-body');
+        event.preventDefault();
 
-        var isMissingData =
-            !emailField.value.trim() ||
-            !subjectField.value.trim() ||
-            !bodyField.value.trim();
+        var sender = emailField ? emailField.value.trim() : '';
+        var subject = subjectField ? subjectField.value.trim() : '';
+        var body = bodyField ? bodyField.value.trim() : '';
 
-        if (isMissingData) {
-            event.preventDefault();
+        if (!sender || !subject || !body) {
             showToast('Please fill in all fields before sending.');
             return;
         }
+
+        updateFallbackLinks();
+
+        // Nếu đang mở trực tiếp từ ổ đĩa (file://), chuyển luôn sang khung chọn Gmail / Mail App
+        if (window.location.protocol === 'file:' && !WEB3FORMS_ACCESS_KEY.trim()) {
+            if (fallbackBox) fallbackBox.hidden = false;
+            showToast('Local preview: choose Gmail or Mail App below.');
+            return;
+        }
+
+        var originalBtnHTML = submitBtn ? submitBtn.innerHTML : '';
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> <span>Sending...</span>';
+        }
+
+        // Giới hạn chờ tối đa 4 giây để không bị treo nếu server trung gian sập
+        var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        var timeoutId = controller
+            ? setTimeout(function () { controller.abort(); }, 4000)
+            : null;
+
+        var endpoint = '';
+        var payload = {};
+
+        if (WEB3FORMS_ACCESS_KEY.trim()) {
+            endpoint = 'https://api.web3forms.com/submit';
+            payload = {
+                access_key: WEB3FORMS_ACCESS_KEY.trim(),
+                email: sender,
+                subject: '[Portfolio] ' + subject,
+                message: body,
+                from_name: sender
+            };
+        } else {
+            endpoint = 'https://formsubmit.co/ajax/' + EMAIL_ADDRESS;
+            payload = {
+                email: sender,
+                _subject: '[Portfolio] ' + subject,
+                message: body,
+                _template: 'table',
+                _captcha: 'false'
+            };
+        }
+
+        fetch(endpoint, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify(payload),
+            signal: controller ? controller.signal : undefined
+        })
+            .then(function (response) {
+                return response.json().then(function (data) {
+                    return { ok: response.ok, data: data };
+                });
+            })
+            .then(function (result) {
+                var isSuccess =
+                    result.ok &&
+                    result.data &&
+                    (result.data.success === true || result.data.success === 'true');
+
+                if (isSuccess) {
+                    if (fallbackBox) fallbackBox.hidden = true;
+                    form.reset();
+                    showToast('Message sent successfully!');
+                } else {
+                    if (fallbackBox) fallbackBox.hidden = false;
+                    showToast('Direct relay unavailable — send via Gmail or Mail App below.');
+                }
+            })
+            .catch(function () {
+                if (fallbackBox) fallbackBox.hidden = false;
+                showToast('Direct relay unavailable — send via Gmail or Mail App below.');
+            })
+            .finally(function () {
+                if (timeoutId) clearTimeout(timeoutId);
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalBtnHTML;
+                }
+            });
     });
 }
 

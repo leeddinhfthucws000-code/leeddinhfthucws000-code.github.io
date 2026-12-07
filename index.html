@@ -852,12 +852,13 @@
                     </div>
                 </div>
 
-                <!-- Quick Message Box (gửi thẳng về Gmail qua FormSubmit) -->
+                <!-- Quick Message Box: gửi ngầm qua AJAX + dự phòng 1-click Gmail / Mail App -->
+                <!-- Người xem không bị chuyển trang và không bao giờ gặp lỗi 521 khi server bảo trì -->
                 <div class="message-box">
                     <h3><i class="fas fa-paper-plane"></i> Quick Message</h3>
-                    <p class="message-hint">Fill in the fields below and your message will be sent directly.</p>
+                    <p class="message-hint">Fill in the fields below to send a message directly.</p>
 
-                    <form id="quick-message-form" action="https://formsubmit.co/leeddinhfthucws000@gmail.com" method="POST">
+                    <form id="quick-message-form">
                         <div class="form-group">
                             <label for="msg-email">Your Email</label>
                             <input type="email" id="msg-email" name="email" placeholder="your.email@example.com" required>
@@ -865,7 +866,7 @@
 
                         <div class="form-group">
                             <label for="msg-subject">Subject</label>
-                            <input type="text" id="msg-subject" name="_subject" placeholder="Topic / Collaboration" required>
+                            <input type="text" id="msg-subject" name="subject" placeholder="Topic / Collaboration" required>
                         </div>
 
                         <div class="form-group">
@@ -873,12 +874,25 @@
                             <textarea id="msg-body" name="message" rows="4" placeholder="Write your message here..." required></textarea>
                         </div>
 
-                        <input type="hidden" name="_captcha" value="false">
-                        <input type="hidden" name="_template" value="table">
-
-                        <button type="submit" class="btn-primary">
-                            <i class="fas fa-envelope-open-text"></i> Send via Email
+                        <button type="submit" id="send-msg-btn" class="btn-primary">
+                            <i class="fas fa-envelope-open-text"></i> <span>Send via Email</span>
                         </button>
+
+                        <!-- Khung dự phòng tự hiện ra khi server trung gian (FormSubmit) bảo trì / lỗi 521 -->
+                        <div id="mail-fallback-box" class="mail-fallback-box" hidden>
+                            <p class="mail-fallback-text">
+                                <i class="fas fa-circle-info"></i>
+                                Direct mail relay is temporarily unavailable. Send your drafted message in one click:
+                            </p>
+                            <div class="fallback-actions">
+                                <a id="fallback-gmail-link" class="btn-fallback" href="#" target="_blank" rel="noopener">
+                                    <i class="fab fa-google"></i> Open in Gmail
+                                </a>
+                                <a id="fallback-mailto-link" class="btn-fallback" href="#">
+                                    <i class="fas fa-envelope"></i> Open Mail App
+                                </a>
+                            </div>
+                        </div>
                     </form>
                 </div>
 
