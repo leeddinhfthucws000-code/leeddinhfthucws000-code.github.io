@@ -1282,6 +1282,75 @@ img {
         flex: 1;
     }
 
+/* Thẻ link GitHub trực tiếp (1 click mở thẳng kho lưu trữ / thư mục GitHub) */
+.roadmap-repo-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 24px;
+    background: var(--card-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color var(--transition-mid), box-shadow var(--transition-mid), transform var(--transition-fast);
+}
+
+    .roadmap-repo-card:hover {
+        border-color: var(--led-color);
+        box-shadow: var(--led-glow-sm);
+        transform: translateX(4px);
+    }
+
+.roadmap-repo-main {
+    flex: 1;
+}
+
+.roadmap-repo-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+    .roadmap-repo-title i {
+        color: var(--led-color);
+        font-size: 1.1rem;
+    }
+
+.roadmap-tag-green {
+    color: var(--accent-green);
+    border-color: rgba(74, 222, 128, 0.35);
+    background: rgba(74, 222, 128, 0.08);
+}
+
+.roadmap-repo-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    padding: 9px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.02);
+    transition: color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.roadmap-repo-card:hover .roadmap-repo-action {
+    color: var(--text-primary);
+    border-color: var(--led-color);
+    box-shadow: var(--led-glow-sm);
+}
+
 
 /* ================================================================== */
 /*  16. SECTION 4: CONTACT & CONNECT                                   */
@@ -1711,7 +1780,8 @@ img {
         padding: 16px 18px;
     }
 
-    .roadmap-trigger {
+    .roadmap-trigger,
+    .roadmap-repo-card {
         flex-direction: column;
         align-items: flex-start;
         gap: 14px;
