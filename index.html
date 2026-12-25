@@ -65,7 +65,8 @@
 
         <nav class="nav-links" aria-label="Main navigation">
             <a href="#" class="nav-link active" data-target="home">Home</a>
-            <a href="#" class="nav-link" data-target="projects">Projects &amp; Achievements</a>
+            <a href="#" class="nav-link" data-target="projects">Projects</a>
+            <a href="#" class="nav-link" data-target="achievements">Achievements</a>
             <a href="#" class="nav-link" data-target="roadmap">Roadmap &amp; Development</a>
             <a href="#" class="nav-link" data-target="contact">Contact &amp; Connect</a>
         </nav>
@@ -409,28 +410,47 @@
 
                 <div class="preview-grid">
 
-                    <!-- Preview 1: Projects & Achievements -->
+                    <!-- Preview 1: Projects -->
                     <div class="preview-card" data-goto="projects">
                         <div class="preview-header">
                             <i class="fas fa-folder-open preview-icon"></i>
-                            <h3>Projects &amp; Achievements</h3>
+                            <h3>Projects</h3>
                         </div>
                         <div class="preview-body">
                             <div class="preview-stats">
-                                <span><strong>01</strong> Projects</span>
-                                <span><strong>02</strong> Achievements</span>
+                                <span><strong>01</strong> Featured</span>
+                                <span><strong>CTF</strong> Organizing</span>
                             </div>
-                            <ul class="preview-list">
-                                <li><i class="fas fa-check"></i> Technical Projects &amp; CTF Roles</li>
-                                <li><i class="fas fa-check"></i> Certifications &amp; Recognitions</li>
-                            </ul>
+                            <p class="preview-desc">
+                                Practical security builds, CTF organizing roles, and technical case studies.
+                            </p>
                         </div>
                         <div class="preview-footer">
-                            <span class="preview-link">View Details <i class="fas fa-arrow-right"></i></span>
+                            <span class="preview-link">View Projects <i class="fas fa-arrow-right"></i></span>
                         </div>
                     </div>
 
-                    <!-- Preview 2: Roadmap & Development -->
+                    <!-- Preview 2: Achievements -->
+                    <div class="preview-card" data-goto="achievements">
+                        <div class="preview-header">
+                            <i class="fas fa-award preview-icon"></i>
+                            <h3>Achievements</h3>
+                        </div>
+                        <div class="preview-body">
+                            <div class="preview-stats">
+                                <span><strong>02</strong> Certifications</span>
+                                <span><strong>Blue Team</strong> Track</span>
+                            </div>
+                            <p class="preview-desc">
+                                Verified cybersecurity certifications, competition honors, and learning milestones.
+                            </p>
+                        </div>
+                        <div class="preview-footer">
+                            <span class="preview-link">View Achievements <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Preview 3: Roadmap & Development -->
                     <div class="preview-card" data-goto="roadmap">
                         <div class="preview-header">
                             <i class="fas fa-road preview-icon"></i>
@@ -439,7 +459,7 @@
                         <div class="preview-body">
                             <ul class="preview-list">
                                 <li><i class="fas fa-check"></i> CTF Write-ups (GitHub Links)</li>
-                                <li><i class="fas fa-check"></i> Learning Log &amp; Research Notes</li>
+                                <li><i class="fas fa-check"></i> Computer Science &amp; Study Notes</li>
                             </ul>
                             <p class="preview-desc">Click items inside to open GitHub repositories &amp; study notes.</p>
                         </div>
@@ -448,7 +468,7 @@
                         </div>
                     </div>
 
-                    <!-- Preview 3: Contact & Connect -->
+                    <!-- Preview 4: Contact & Connect -->
                     <div class="preview-card" data-goto="contact">
                         <div class="preview-header">
                             <i class="fas fa-satellite-dish preview-icon"></i>
@@ -473,11 +493,9 @@
         </section>
 
         <!-- ======================================================== -->
-        <!-- SECTION 2: PROJECTS & ACHIEVEMENTS (id="projects")       -->
-        <!-- Bố cục 2 phần rõ ràng từ trên xuống dưới:                -->
-        <!--   01. Projects (Dự án, Lab, Ban tổ chức CTF...)          -->
-        <!--   02. Certifications & Achievements (Chứng chỉ, Bằng)    -->
-        <!-- Thêm mục mới trực tiếp trong code HTML theo khung mẫu.   -->
+        <!-- SECTION 2: PROJECTS (id="projects")                      -->
+        <!-- Danh sách dự án gọn gàng; bấm vào từng dự án để mở trang -->
+        <!-- chi tiết riêng (Case Study).                             -->
         <!-- ======================================================== -->
         <section id="projects" class="page-section">
 
@@ -486,160 +504,266 @@
             </a>
 
             <h2 class="section-title">
-                <i class="fas fa-folder-open"></i> Projects &amp; Achievements
+                <i class="fas fa-folder-open"></i> Projects
             </h2>
 
-            <!-- ==================================================== -->
-            <!-- PHẦN 1 (TRÊN): PROJECTS                              -->
-            <!-- Nơi trưng bày các dự án thực tế hoặc vai trò Ban tổ  -->
-            <!-- chức cuộc thi CTF. Hiện tại để trống chờ cập nhật,   -->
-            <!-- khi thêm dự án mới thì mở comment khung mẫu bên dưới -->
-            <!-- ==================================================== -->
             <h3 class="subsection-title">
-                <i class="fas fa-diagram-project"></i> 01 &mdash; Projects
+                <i class="fas fa-diagram-project"></i> 01 &mdash; All Projects
             </h3>
-
-            <!-- LƯU Ý: Khi mở comment khối .projects-grid bên dưới để thêm dự án -->
-            <!-- thật đầu tiên, hãy XÓA hoặc comment lại khối .empty-placeholder-box -->
-            <!-- ngay bên dưới đây để tránh hiển thị trùng lặp.                      -->
-            <div class="empty-placeholder-box">
-                <i class="fas fa-folder-plus placeholder-icon"></i>
-                <p>No projects added yet &mdash; Featured projects and CTF organizing roles will be listed here.</p>
-            </div>
-
-            <!--
-            =====================================================================
-            KHUNG MẪU THÊM DỰ ÁN MỚI (VÍ DỤ: DỰ ÁN KỸ THUẬT / BAN TỔ CHỨC CTF)
-            Hướng dẫn sử dụng:
-              1. Khi có dự án thật muốn đưa vào CV, hãy MỞ comment khối
-                 <div class="projects-grid">...</div> bên dưới (xóa cặp dấu mở
-                 và đóng comment bao quanh khối này).
-              2. Xóa hoặc comment lại khối <div class="empty-placeholder-box"> ở trên.
-              3. Trong mỗi <article class="project-card">, chỉnh sửa:
-                 - .project-kind: Loại dự án (vd: CTF Organizer / Security Tool / Research)
-                 - Icon trong .project-icon
-                 - Tiêu đề <h4> và mô tả ngắn <p> bằng Tiếng Anh
-                 - Các thẻ kỹ năng (.tag)
-                 - Link GitHub trong <a class="card-github-link"> (xóa .project-footer nếu không có link).
-              4. Muốn thêm dự án thứ 2, thứ 3... thì copy thêm 1 khối <article class="project-card">
-                 và dán vào bên trong <div class="projects-grid">.
 
             <div class="projects-grid">
 
-                <article class="project-card">
+                <article class="project-card project-card-clickable" data-project-target="project-n0v4ctf-2026" tabindex="0" role="button">
                     <div class="project-card-top">
                         <div class="project-icon"><i class="fas fa-flag-checkered"></i></div>
-                        <span class="project-kind">CTF Organizer</span>
+                        <span class="project-kind">CTF Organizing &middot; Nov 29, 2026</span>
                     </div>
-                    <h4>[Event Name] CTF Competition &mdash; Challenge Author &amp; Organizer</h4>
+                    <h4>N0V4CTF 2026 &mdash; Challenge Author &amp; Operations</h4>
                     <p>
-                        Co-organized a Capture The Flag event, authored Digital Forensics
-                        challenges, and managed challenge infrastructure for participants.
+                        Co-organized NovaRun's international Jeopardy CTF (~300 teams, 1,000+ players),
+                        built Discord operations, and authored Digital Forensics, OSINT &amp; Pwn challenges.
                     </p>
                     <div class="project-tags">
-                        <span class="tag">CTF Organizer</span>
-                        <span class="tag">Digital Forensics</span>
-                        <span class="tag">Event Operations</span>
+                        <span class="tag">CTF Organizing</span>
+                        <span class="tag">Forensics</span>
+                        <span class="tag">OSINT</span>
+                        <span class="tag">Pwn</span>
                     </div>
                     <div class="project-footer">
-                        <a class="card-github-link" href="https://github.com/leeddinhfthucws000-code/TEN-REPO" target="_blank" rel="noopener">
-                            <i class="fab fa-github"></i> View on GitHub <i class="fas fa-arrow-up-right-from-square"></i>
-                        </a>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-card-top">
-                        <div class="project-icon"><i class="fas fa-terminal"></i></div>
-                        <span class="project-kind">Security Tool</span>
-                    </div>
-                    <h4>[Project Name]</h4>
-                    <p>
-                        Brief technical description of the problem solved, tools/languages used,
-                        and measurable results.
-                    </p>
-                    <div class="project-tags">
-                        <span class="tag">Python</span>
-                        <span class="tag">DFIR</span>
-                    </div>
-                    <div class="project-footer">
-                        <a class="card-github-link" href="https://github.com/leeddinhfthucws000-code/TEN-REPO" target="_blank" rel="noopener">
-                            <i class="fab fa-github"></i> View on GitHub <i class="fas fa-arrow-up-right-from-square"></i>
-                        </a>
+                        <span class="preview-link">
+                            Read Case Study <i class="fas fa-arrow-right"></i>
+                        </span>
                     </div>
                 </article>
 
             </div>
-            =====================================================================
-            -->
 
-            <!-- ==================================================== -->
-            <!-- PHẦN 2 (DƯỚI): CERTIFICATIONS & ACHIEVEMENTS         -->
-            <!-- Nơi trưng bày chứng chỉ mạng, chứng chỉ bảo mật,     -->
-            <!-- bằng khen cuộc thi hoặc bằng tốt nghiệp đại học.     -->
-            <!-- Hiện tại chưa có dữ liệu nên hiển thị khung chờ sạch -->
-            <!-- ==================================================== -->
-            <h3 class="subsection-title">
-                <i class="fas fa-certificate"></i> 02 &mdash; Certifications &amp; Achievements
-            </h3>
+        </section>
 
-            <!-- LƯU Ý: Khi bạn mở comment khối .cert-grid bên dưới để thêm chứng chỉ -->
-            <!-- thật đầu tiên, hãy XÓA hoặc comment lại khối .empty-placeholder-box  -->
-            <!-- ngay bên dưới đây để tránh hiển thị trùng lặp.                       -->
-            <div class="empty-placeholder-box">
-                <i class="fas fa-award placeholder-icon"></i>
-                <p>No certifications or achievements added yet &mdash; Certificates, awards, and diplomas will be listed here.</p>
+        <!-- ======================================================== -->
+        <!-- PROJECT DETAIL PAGE: N0V4CTF 2026                        -->
+        <!-- ======================================================== -->
+        <section id="project-n0v4ctf-2026" class="page-section">
+
+            <a href="#" class="back-btn" data-target="projects">
+                <i class="fas fa-arrow-left"></i> Back to Projects
+            </a>
+
+            <div class="project-breadcrumb">
+                <a href="#" data-target="home">Home</a>
+                <span>/</span>
+                <a href="#" data-target="projects">Projects</a>
+                <span>/</span>
+                <span>N0V4CTF 2026</span>
             </div>
 
-            <!--
-            =====================================================================
-            KHUNG MẪU THẺ CHỨNG CHỈ / THÀNH TỰU / BẰNG CẤP (THÊM TRONG CODE)
-            Hướng dẫn sử dụng:
-              1. Khi có chứng chỉ, bằng khen hoặc bằng tốt nghiệp, hãy MỞ comment
-                 đoạn <div class="cert-grid">...</div> bên dưới (xóa cặp dấu mở
-                 và đóng comment bao quanh khối này).
-              2. Xóa hoặc comment khối <div class="empty-placeholder-box"> ở trên.
-              3. Trong mỗi <div class="cert-card">, chỉnh sửa:
-                 - Trạng thái: class="cert-status achieved" (Đã đạt) hoặc
-                   class="cert-status in-progress" (Đang học).
-                 - Icon trong .cert-icon (vd: fa-certificate, fa-trophy, fa-graduation-cap).
-                 - Tiêu đề <h4>, tổ chức cấp & năm (.cert-issuer), mô tả <p>.
-                 - Link xác thực / ảnh chứng chỉ (tùy chọn trong .cert-link).
-              4. Muốn thêm nhiều chứng chỉ nữa thì copy thêm khối <div class="cert-card">
-                 và dán vào bên trong <div class="cert-grid">.
+            <article class="project-featured-card">
+                <div class="project-card-top">
+                    <div class="project-top-left">
+                        <div class="project-icon"><i class="fas fa-flag-checkered"></i></div>
+                        <span class="project-kind">CTF Organizing &amp; Challenge Author</span>
+                    </div>
+                    <span class="project-date"><i class="far fa-calendar"></i> Nov 29, 2026</span>
+                </div>
 
-            <div class="cert-grid">
+                <h2 class="project-featured-title">N0V4CTF 2026 &mdash; Challenge Author &amp; Operations</h2>
 
-                <div class="cert-card">
-                    <div class="cert-status achieved">Achieved</div>
-                    <div class="cert-icon"><i class="fas fa-network-wired"></i></div>
-                    <h4>Cisco CCNA / Network Certification</h4>
-                    <p class="cert-issuer">Cisco Networking Academy &middot; 2026</p>
-                    <p>Routing, switching, VLAN segmentation, and network security fundamentals.</p>
-                    <a class="cert-link" href="https://github.com/leeddinhfthucws000-code" target="_blank" rel="noopener">
-                        <i class="fas fa-arrow-up-right-from-square"></i> Verify Credential
+                <div class="project-metrics-bar">
+                    <div class="metric-item">
+                        <span class="metric-value">~300</span>
+                        <span class="metric-label">Competing Teams</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-value">1,000+</span>
+                        <span class="metric-label">Registered Players</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-value">Jeopardy</span>
+                        <span class="metric-label">Competition Format</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-value">NovaRun</span>
+                        <span class="metric-label">Organizing Team</span>
+                    </div>
+                </div>
+
+                <div class="project-contributions">
+                    <h5><i class="fas fa-circle-info"></i> Overview</h5>
+                    <p class="project-overview">
+                        N0V4CTF 2026 (November 29, 2026) was an international Jeopardy-style Capture The Flag (CTF)
+                        competition organized by <strong>NovaRun</strong>, bringing together nearly 300 teams and over
+                        1,000 players worldwide. As a member of the organizing committee, I was directly responsible for
+                        Discord community operations, live player support, and challenge authoring.
+                    </p>
+                </div>
+
+                <div class="project-contributions">
+                    <h5><i class="fas fa-list-check"></i> What I Did</h5>
+                    <ul class="contribution-list">
+                        <li>
+                            <strong>Discord Server &amp; Live Operations:</strong>
+                            Built and configured the official N0V4CTF Discord server, managed player support tickets,
+                            answered live technical questions, and maintained competitive fairness throughout the event.
+                        </li>
+                        <li>
+                            <strong>Challenge Authoring (Digital Forensics, OSINT &amp; Pwn):</strong>
+                            Conceptualized, engineered, and finalized realistic investigation and exploitation challenges
+                            focused on analytical thinking rather than guesswork &mdash; spanning multimedia container &amp;
+                            disk image forensics, structured X/Twitter OSINT pivoting, and Pwn challenges.
+                        </li>
+                        <li>
+                            <strong>Quality Assurance &amp; Playtesting:</strong>
+                            Conducted thorough pre-release playtesting to verify intended solve paths, validate flags,
+                            and eliminate unintended bypasses before launch.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="project-result-box">
+                    <span class="result-label"><i class="fas fa-circle-check"></i> Result &amp; Summary</span>
+                    <p>
+                        Successfully operated at international scale with ~300 competing teams and 1,000+ registered
+                        players, delivering stable challenge infrastructure, responsive Discord support, and verified
+                        solve paths across the competition.
+                    </p>
+                </div>
+
+                <div class="project-tags">
+                    <span class="tag">CTF Organizing</span>
+                    <span class="tag">Digital Forensics</span>
+                    <span class="tag">OSINT</span>
+                    <span class="tag">Pwn</span>
+                    <span class="tag">Discord Operations</span>
+                    <span class="tag">NovaRun</span>
+                </div>
+
+                <div class="project-footer project-footer-actions">
+                    <a class="card-github-link" href="https://ctftime.org/event/3512" target="_blank" rel="noopener">
+                        <i class="fas fa-flag"></i> N0V4CTF 2026 on CTFtime <i class="fas fa-arrow-up-right-from-square"></i>
+                    </a>
+                    <a class="card-github-link" href="https://github.com/leeddinhfthucws000-code/CTF" target="_blank" rel="noopener">
+                        <i class="fab fa-github"></i> CTF Write-ups Repository <i class="fas fa-arrow-up-right-from-square"></i>
                     </a>
                 </div>
+            </article>
 
-                <div class="cert-card">
-                    <div class="cert-status achieved">Achieved</div>
-                    <div class="cert-icon"><i class="fas fa-trophy"></i></div>
-                    <h4>CTF Award / Certificate of Merit</h4>
-                    <p class="cert-issuer">Organization Name &middot; 2026</p>
-                    <p>Recognized for achievement in Digital Forensics / Blue Team competition.</p>
-                </div>
+        </section>
 
-                <div class="cert-card">
-                    <div class="cert-status in-progress">In Progress</div>
-                    <div class="cert-icon"><i class="fas fa-graduation-cap"></i></div>
-                    <h4>Bachelor of Information Security</h4>
-                    <p class="cert-issuer">Academy of Cryptography Techniques (KMA) &middot; Expected 2029</p>
-                    <p>Undergraduate degree in Information Security, Ho Chi Minh City Campus.</p>
-                </div>
+        <!-- ======================================================== -->
+        <!-- SECTION 3: ACHIEVEMENTS (id="achievements")              -->
+        <!-- Chia rõ theo từng nhóm: Chứng chỉ học thuật, CTF, AI...  -->
+        <!-- Nhấn "View Certificate" để mở khung xem lớn (Lightbox)   -->
+        <!-- ======================================================== -->
+        <section id="achievements" class="page-section">
 
+            <a href="#" class="back-btn" data-target="home">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+
+            <h2 class="section-title">
+                <i class="fas fa-award"></i> Achievements &amp; Certifications
+            </h2>
+
+            <div class="achievement-stats">
+                <span class="stat-pill"><i class="fas fa-certificate"></i> <strong>2</strong> Certifications</span>
+                <span class="stat-pill"><i class="fas fa-shield-halved"></i> <strong>Blue Team</strong> &amp; Security</span>
+                <span class="stat-pill"><i class="fas fa-id-badge"></i> Verified under <strong>Le Dinh Thuc (ZaborAn)</strong></span>
             </div>
-            =====================================================================
-            -->
+
+            <div class="achievement-filters" role="tablist" aria-label="Filter achievements by category">
+                <button class="filter-pill active" type="button" data-filter="all">All</button>
+                <button class="filter-pill" type="button" data-filter="academic">Academic &amp; Professional</button>
+                <button class="filter-pill" type="button" data-filter="ctf">CTF &amp; Competitions</button>
+            </div>
+
+            <div class="achievement-group" data-category="academic">
+                <h3 class="subsection-title">
+                    <i class="fas fa-graduation-cap"></i> 01 &mdash; Academic &amp; Professional Certifications
+                </h3>
+
+                <div class="cert-grid">
+
+                    <!-- Cert 1: TryHackMe SOC Level 1 -->
+                    <article class="cert-card">
+                        <div class="cert-card-header">
+                            <div class="cert-icon"><i class="fas fa-shield-halved"></i></div>
+                            <span class="cert-status achieved">Achieved &middot; Dec 2026</span>
+                        </div>
+                        <h4>TryHackMe &mdash; SOC Level 1 (SOC-1)</h4>
+                        <p class="cert-issuer">TryHackMe &middot; ID: THM-WEBT0U3A97</p>
+                        <p class="cert-desc">
+                            Comprehensive training in Security Operations Center workflows, cyber defense frameworks,
+                            SIEM &amp; log analysis, endpoint monitoring, network traffic inspection, and alert triage.
+                        </p>
+                        <p class="cert-holder">
+                            <i class="fas fa-user-check"></i> Issued to: <strong>L&ecirc; &#272;&igrave;nh Th&#7913;c</strong> (ZaborAn)
+                        </p>
+                        <div class="cert-actions">
+                            <a class="cert-verify-link" href="https://tryhackme.com/certificate/THM-WEBT0U3A97" target="_blank" rel="noopener">
+                                Verify on TryHackMe <i class="fas fa-arrow-up-right-from-square"></i>
+                            </a>
+                            <button
+                                class="cert-view-btn"
+                                type="button"
+                                data-cert-title="TryHackMe — SOC Level 1 (SOC-1)"
+                                data-cert-issuer="TryHackMe · ID: THM-WEBT0U3A97 · Dec 14, 2026"
+                                data-cert-holder="Lê Đình Thức (ZaborAn)"
+                                data-cert-src="assets/certs/THM-WEBT0U3A97.pdf"
+                                data-cert-verify="https://tryhackme.com/certificate/THM-WEBT0U3A97"
+                                data-cert-desc="Completed the SOC Level 1 path covering SIEM log investigation, endpoint &amp; network security monitoring, threat detection, and incident triage."
+                            >
+                                <i class="fas fa-expand"></i> View Certificate
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Cert 2: TryHackMe Security Engineer -->
+                    <article class="cert-card">
+                        <div class="cert-card-header">
+                            <div class="cert-icon"><i class="fas fa-user-shield"></i></div>
+                            <span class="cert-status achieved">Achieved &middot; Dec 2026</span>
+                        </div>
+                        <h4>TryHackMe &mdash; Security Engineer</h4>
+                        <p class="cert-issuer">TryHackMe &middot; ID: THM-8OGIW9LQYC</p>
+                        <p class="cert-desc">
+                            Focused on security architecture, threat modeling, risk management, network &amp; system
+                            hardening, secure software lifecycle, and incident response readiness.
+                        </p>
+                        <p class="cert-holder">
+                            <i class="fas fa-user-check"></i> Issued to: <strong>L&ecirc; &#272;&igrave;nh Th&#7913;c</strong> (ZaborAn)
+                        </p>
+                        <div class="cert-actions">
+                            <a class="cert-verify-link" href="https://tryhackme.com/certificate/THM-8OGIW9LQYC" target="_blank" rel="noopener">
+                                Verify on TryHackMe <i class="fas fa-arrow-up-right-from-square"></i>
+                            </a>
+                            <button
+                                class="cert-view-btn"
+                                type="button"
+                                data-cert-title="TryHackMe — Security Engineer"
+                                data-cert-issuer="TryHackMe · ID: THM-8OGIW9LQYC · Dec 25, 2026"
+                                data-cert-holder="Lê Đình Thức (ZaborAn)"
+                                data-cert-src="assets/certs/THM-8OGIW9LQYC.pdf"
+                                data-cert-verify="https://tryhackme.com/certificate/THM-8OGIW9LQYC"
+                                data-cert-desc="Completed the Security Engineer path covering security architecture, risk assessment, system hardening, and defensive engineering."
+                            >
+                                <i class="fas fa-expand"></i> View Certificate
+                            </button>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+
+            <div class="achievement-group" data-category="ctf">
+                <h3 class="subsection-title">
+                    <i class="fas fa-trophy"></i> 02 &mdash; CTF Competitions &amp; Honors
+                </h3>
+
+                <div class="empty-placeholder-box">
+                    <i class="fas fa-award placeholder-icon"></i>
+                    <p>CTF competition certificates, rankings, and team honors will be added here.</p>
+                </div>
+            </div>
 
         </section>
 
@@ -922,6 +1046,33 @@
             <i class="fas fa-shield-halved"></i> Blue Team &amp; Digital Forensics
         </p>
     </footer>
+
+    <!-- ============================================================ -->
+    <!-- LIGHTBOX XEM CHỨNG CHỈ KÍCH THƯỚC LỚN (#cert-lightbox)       -->
+    <!-- ============================================================ -->
+    <div id="cert-lightbox" class="cert-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+        <div class="lightbox-backdrop" data-lightbox-close></div>
+        <div class="lightbox-dialog">
+            <div class="lightbox-bar">
+                <div class="lightbox-title-group">
+                    <i class="fas fa-certificate"></i>
+                    <span id="lightbox-title">Certificate Preview</span>
+                </div>
+                <div class="lightbox-controls">
+                    <a id="lightbox-verify" class="lightbox-btn" href="#" target="_blank" rel="noopener" hidden>
+                        Verify on TryHackMe <i class="fas fa-arrow-up-right-from-square"></i>
+                    </a>
+                    <a id="lightbox-newtab" class="lightbox-btn" href="#" target="_blank" rel="noopener" hidden>
+                        Open PDF <i class="fas fa-file-pdf"></i>
+                    </a>
+                    <button id="lightbox-close-btn" class="lightbox-btn" type="button" aria-label="Close viewer" data-lightbox-close>
+                        Close <i class="fas fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="lightbox-body" id="lightbox-body"></div>
+        </div>
+    </div>
 
     <!-- ============================================================ -->
     <!-- TOAST THÔNG BÁO: HIỆN KHI COPY EMAIL HOẶC BÁO LỖI FORM       -->

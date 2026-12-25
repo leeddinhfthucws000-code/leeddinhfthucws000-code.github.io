@@ -769,7 +769,7 @@ img {
 /* ================================================================== */
 .preview-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 20px;
 }
 
@@ -1049,10 +1049,243 @@ img {
     line-height: 1.6;
 }
 
-/* Lưới & thẻ Chứng chỉ / Thành tựu (dùng khi mở comment trong HTML) */
+/* Card dự án bấm vào để mở trang chi tiết riêng */
+.project-card-clickable {
+    cursor: pointer;
+}
+
+.project-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+}
+
+    .project-breadcrumb a {
+        color: var(--text-secondary);
+        transition: color var(--transition-fast);
+    }
+
+        .project-breadcrumb a:hover {
+            color: var(--text-primary);
+        }
+
+/* Thẻ dự án nổi bật (Case Study: N0V4CTF 2026...) */
+.project-featured-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    background: var(--card-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 28px;
+    transition: border-color var(--transition-mid), box-shadow var(--transition-mid);
+}
+
+    .project-featured-card:hover {
+        border-color: var(--led-color);
+        box-shadow: var(--led-glow-sm);
+    }
+
+.project-top-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.project-date {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.project-featured-title {
+    font-size: 1.3rem;
+    color: var(--text-primary);
+    line-height: 1.35;
+}
+
+.project-overview {
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+}
+
+    .project-overview strong {
+        color: var(--text-primary);
+    }
+
+.project-metrics-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding: 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.metric-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.metric-value {
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.metric-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+.project-contributions h5 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--led-color);
+    margin-bottom: 12px;
+}
+
+.contribution-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-left: 18px;
+    list-style: disc;
+}
+
+    .contribution-list li {
+        font-size: 0.9rem;
+        line-height: 1.6;
+        color: var(--text-secondary);
+    }
+
+    .contribution-list strong {
+        color: var(--text-primary);
+    }
+
+.project-result-box {
+    padding: 14px 16px;
+    border-left: 2px solid var(--accent-green);
+    background: rgba(74, 222, 128, 0.05);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.result-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--accent-green);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+}
+
+.project-result-box p {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.project-footer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: center;
+}
+
+/* ================================================================== */
+/*  14B. SECTION 3: ACHIEVEMENTS & CERTIFICATIONS + LIGHTBOX           */
+/* ================================================================== */
+.achievement-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+}
+
+    .stat-pill i {
+        color: var(--led-color);
+    }
+
+    .stat-pill strong {
+        color: var(--text-primary);
+    }
+
+.achievement-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.filter-pill {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    padding: 7px 15px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: color var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+    .filter-pill:hover {
+        color: var(--text-primary);
+        border-color: var(--led-color);
+    }
+
+    .filter-pill.active {
+        color: var(--text-primary);
+        border-color: var(--led-color);
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: var(--led-glow-sm);
+    }
+
+.achievement-group[hidden] {
+    display: none;
+}
+
+/* Lưới & thẻ Chứng chỉ / Thành tựu */
 .cert-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 20px;
 }
 
@@ -1060,24 +1293,33 @@ img {
     position: relative;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
+    align-items: flex-start;
+    text-align: left;
+    gap: 10px;
     background: var(--card-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-md);
-    padding: 34px 22px 24px;
-    transition: border-color var(--transition-mid), box-shadow var(--transition-mid);
+    padding: 24px;
+    transition: border-color var(--transition-mid), box-shadow var(--transition-mid), transform var(--transition-fast);
 }
 
     .cert-card:hover {
         border-color: var(--led-color);
         box-shadow: var(--led-glow-sm);
+        transform: translateY(-3px);
     }
 
+.cert-card-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
 .cert-status {
-    position: absolute;
-    top: 14px;
-    right: 14px;
     font-family: var(--font-mono);
     font-size: 0.68rem;
     text-transform: uppercase;
@@ -1099,44 +1341,254 @@ img {
     }
 
 .cert-icon {
-    font-size: 1.8rem;
+    font-size: 1.55rem;
     color: var(--led-color);
-    margin: 10px 0 14px;
 }
 
 .cert-card h4 {
-    font-size: 1rem;
+    font-size: 1.06rem;
     color: var(--text-primary);
-    margin-bottom: 6px;
 }
 
 .cert-issuer {
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 0.76rem;
     color: var(--accent-blue);
-    margin-bottom: 10px;
 }
 
-.cert-card p {
-    font-size: 0.85rem;
+.cert-desc {
+    font-size: 0.88rem;
+    line-height: 1.6;
     color: var(--text-secondary);
 }
 
-.cert-link {
-    margin-top: 14px;
+.cert-holder {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+    .cert-holder strong {
+        color: var(--text-secondary);
+    }
+
+.cert-actions {
+    width: 100%;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cert-verify-link {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     font-family: var(--font-mono);
-    font-size: 0.78rem;
-    color: var(--led-color);
-    border-bottom: 1px dotted var(--border-color);
-    padding-bottom: 2px;
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+    transition: color var(--transition-fast);
 }
 
-    .cert-link:hover {
-        border-bottom-color: var(--led-color);
+    .cert-verify-link:hover {
+        color: var(--text-primary);
     }
+
+.cert-view-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-primary);
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.04);
+    cursor: pointer;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+}
+
+    .cert-view-btn:hover {
+        border-color: var(--led-color);
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: var(--led-glow-sm);
+    }
+
+/* Lightbox xem chứng chỉ kích thước lớn */
+.cert-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+    .cert-lightbox[hidden] {
+        display: none;
+    }
+
+.lightbox-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 5, 5, 0.85);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.lightbox-dialog {
+    position: relative;
+    z-index: 1;
+    width: min(920px, 100%);
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--card-bg);
+    border: 1px solid var(--led-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--led-glow-lg);
+    overflow: hidden;
+}
+
+.lightbox-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.lightbox-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--text-primary);
+}
+
+    .lightbox-title-group i {
+        color: var(--led-color);
+    }
+
+.lightbox-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.lightbox-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+    padding: 6px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    cursor: pointer;
+    text-decoration: none;
+    transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+    .lightbox-btn:hover {
+        color: var(--text-primary);
+        border-color: var(--led-color);
+    }
+
+.lightbox-body {
+    padding: 20px;
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 320px;
+}
+
+.lightbox-img {
+    max-width: 100%;
+    max-height: 72vh;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+}
+
+.lightbox-pdf {
+    width: 100%;
+    height: 72vh;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: #111;
+}
+
+.lightbox-fallback-card {
+    width: 100%;
+    max-width: 620px;
+    padding: 32px 28px;
+    border: 1px dashed var(--border-color);
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.02);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.lightbox-fallback-badge {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 4px 12px;
+    border-radius: 999px;
+    color: var(--accent-green);
+    border: 1px solid rgba(74, 222, 128, 0.35);
+    background: rgba(74, 222, 128, 0.08);
+}
+
+.lightbox-fallback-card h4 {
+    font-size: 1.25rem;
+    color: var(--text-primary);
+}
+
+.lightbox-fallback-issuer {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--accent-blue);
+}
+
+.lightbox-fallback-holder {
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    color: var(--text-primary);
+}
+
+.lightbox-fallback-desc {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+.lightbox-fallback-hint {
+    margin-top: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
 
 
 /* ================================================================== */
@@ -1793,6 +2245,10 @@ img {
     .projects-grid,
     .cert-grid {
         grid-template-columns: 1fr;
+    }
+
+    .project-metrics-bar {
+        grid-template-columns: repeat(2, 1fr);
     }
 
     .section-title {

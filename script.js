@@ -22,12 +22,14 @@
  * @param {string} targetId - "home" | "projects" | "roadmap" | "contact"
  */
 function switchSection(targetId) {
+    var navTarget = targetId.indexOf('project-') === 0 ? 'projects' : targetId;
+
     document.querySelectorAll('.page-section').forEach(function (section) {
         section.classList.toggle('active', section.id === targetId);
     });
 
     document.querySelectorAll('.nav-link[data-target]').forEach(function (link) {
-        link.classList.toggle('active', link.dataset.target === targetId);
+        link.classList.toggle('active', link.dataset.target === navTarget);
     });
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -50,6 +52,18 @@ function initNavigation() {
     document.querySelectorAll('.preview-card[data-goto]').forEach(function (card) {
         card.addEventListener('click', function () {
             switchSection(card.dataset.goto);
+        });
+    });
+
+    document.querySelectorAll('.project-card-clickable[data-project-target]').forEach(function (card) {
+        card.addEventListener('click', function () {
+            switchSection(card.dataset.projectTarget);
+        });
+        card.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                switchSection(card.dataset.projectTarget);
+            }
         });
     });
 
@@ -423,14 +437,15 @@ function initCurrentYear() {
 
 
 /* ================================================================== */
-/*  7. PHÍM TẮT CHUYỂN SECTION (1 / 2 / 3 / 4)                         */
+/*  7. PHÍM TẮT CHUYỂN SECTION (1 / 2 / 3 / 4 / 5)                     */
 /* ================================================================== */
 function initKeyboardShortcuts() {
     var SHORTCUT_MAP = {
         '1': 'home',
         '2': 'projects',
-        '3': 'roadmap',
-        '4': 'contact'
+        '3': 'achievements',
+        '4': 'roadmap',
+        '5': 'contact'
     };
 
     document.addEventListener('keydown', function (event) {
@@ -440,6 +455,155 @@ function initKeyboardShortcuts() {
         var targetSection = SHORTCUT_MAP[event.key];
         if (targetSection) {
             switchSection(targetSection);
+        }
+    });
+}
+
+
+/* ================================================================== */
+/*  7B. BỘ LỌC DANH MỤC THÀNH TỰU & LIGHTBOX XEM CHỨNG CHỈ             */
+/* ================================================================== */
+function initAchievementFilters() {
+    var filterButtons = document.querySelectorAll('.filter-pill[data-filter]');
+    var groups = document.querySelectorAll('.achievement-group[data-category]');
+    if (!filterButtons.length || !groups.length) return;
+
+    filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var selected = btn.dataset.filter;
+
+            filterButtons.forEach(function (b) {
+                b.classList.toggle('active', b === btn);
+            });
+
+            groups.forEach(function (group) {
+                var match = selected === 'all' || group.dataset.category === selected;
+                group.hidden = !match;
+            });
+        });
+    });
+}
+
+function initCertLightbox() {
+    var lightbox = document.getElementById('cert-lightbox');
+    var titleEl = document.getElementById('lightbox-title');
+    var bodyEl = document.getElementById('lightbox-body');
+    var verifyLink = document.getElementById('lightbox-verify');
+    var newTabLink = document.getElementById('lightbox-newtab');
+    var viewButtons = document.querySelectorAll('.cert-view-btn');
+    if (!lightbox || !titleEl || !bodyEl || !viewButtons.length) return;
+
+    function closeLightbox() {
+        lightbox.hidden = true;
+        bodyEl.innerHTML = '';
+        document.body.style.overflow = '';
+    }
+
+    function renderFallbackCard(data) {
+        if (newTabLink) newTabLink.hidden = true;
+        bodyEl.innerHTML = '';
+
+        var card = document.createElement('div');
+        card.className = 'lightbox-fallback-card';
+
+        var badge = document.createElement('span');
+        badge.className = 'lightbox-fallback-badge';
+        badge.textContent = 'Verified Achievement';
+
+        var h4 = document.createElement('h4');
+        h4.textContent = data.title;
+
+        var issuer = document.createElement('p');
+        issuer.className = 'lightbox-fallback-issuer';
+        issuer.textContent = data.issuer;
+
+        var holder = document.createElement('p');
+        holder.className = 'lightbox-fallback-holder';
+        holder.textContent = 'Issued to: ' + data.holder;
+
+        var desc = document.createElement('p');
+        desc.className = 'lightbox-fallback-desc';
+        desc.textContent = data.desc;
+
+        var hint = document.createElement('p');
+        hint.className = 'lightbox-fallback-hint';
+        hint.textContent = 'Save exported certificate image to "' + data.src + '" to display the full scan here.';
+
+        card.appendChild(badge);
+        card.appendChild(h4);
+        card.appendChild(issuer);
+        card.appendChild(holder);
+        card.appendChild(desc);
+        card.appendChild(hint);
+        bodyEl.appendChild(card);
+    }
+
+    function openLightbox(btn) {
+        var data = {
+            title: btn.dataset.certTitle || 'Certificate Preview',
+            issuer: btn.dataset.certIssuer || '',
+            holder: btn.dataset.certHolder || 'Le Dinh Thuc (ZaborAn)',
+            src: btn.dataset.certSrc || '',
+            verify: btn.dataset.certVerify || '',
+            desc: btn.dataset.certDesc || ''
+        };
+
+        if (verifyLink) {
+            if (data.verify) {
+                verifyLink.href = data.verify;
+                verifyLink.hidden = false;
+            } else {
+                verifyLink.hidden = true;
+            }
+        }
+
+        titleEl.textContent = data.title;
+        bodyEl.innerHTML = '';
+
+        if (!data.src) {
+            renderFallbackCard(data);
+        } else if (data.src.toLowerCase().endsWith('.pdf')) {
+            if (newTabLink) {
+                newTabLink.href = data.src;
+                newTabLink.hidden = false;
+            }
+            var frame = document.createElement('iframe');
+            frame.className = 'lightbox-pdf';
+            frame.src = data.src;
+            frame.title = data.title;
+            bodyEl.appendChild(frame);
+        } else {
+            if (newTabLink) {
+                newTabLink.href = data.src;
+                newTabLink.hidden = false;
+            }
+            var img = document.createElement('img');
+            img.className = 'lightbox-img';
+            img.alt = data.title;
+            img.onerror = function () {
+                renderFallbackCard(data);
+            };
+            img.src = data.src;
+            bodyEl.appendChild(img);
+        }
+
+        lightbox.hidden = false;
+        document.body.style.overflow = 'hidden';
+    }
+
+    viewButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            openLightbox(btn);
+        });
+    });
+
+    lightbox.querySelectorAll('[data-lightbox-close]').forEach(function (el) {
+        el.addEventListener('click', closeLightbox);
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !lightbox.hidden) {
+            closeLightbox();
         }
     });
 }
@@ -631,4 +795,6 @@ initRoadmapLinks();
 initCopyEmail();
 initCurrentYear();
 initKeyboardShortcuts();
+initAchievementFilters();
+initCertLightbox();
 initQuickMessageForm();
