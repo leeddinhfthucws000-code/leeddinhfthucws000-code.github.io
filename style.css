@@ -1209,12 +1209,59 @@ img {
     margin: 0;
 }
 
-.project-footer-actions {
+.project-verify-footer {
     display: flex;
     flex-wrap: wrap;
-    gap: 18px;
     align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 20px;
 }
+
+.project-verify-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.verify-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-green);
+}
+
+.project-verify-info p {
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.verify-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 22px;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--bg-color);
+    background: var(--led-color);
+    border: 1px solid var(--led-color);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--led-glow-sm);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+}
+
+    .verify-cta-btn:hover {
+        background: #ffffff;
+        box-shadow: var(--led-glow-lg);
+        transform: translateY(-2px);
+    }
 
 /* ================================================================== */
 /*  14B. SECTION 3: ACHIEVEMENTS & CERTIFICATIONS + LIGHTBOX           */
@@ -1375,10 +1422,96 @@ img {
         color: var(--text-secondary);
     }
 
+/* Khung xem trước ảnh chứng chỉ ngay trên thẻ */
+.cert-thumb-btn {
+    position: relative;
+    width: 100%;
+    padding: 0;
+    margin: 4px 0 6px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: #0a0b0e;
+    cursor: pointer;
+    display: block;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+    .cert-thumb-btn img {
+        width: 100%;
+        height: 210px;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+        transition: transform var(--transition-mid), filter var(--transition-fast);
+    }
+
+    .cert-thumb-btn:hover {
+        border-color: var(--led-color);
+        box-shadow: var(--led-glow-sm);
+    }
+
+        .cert-thumb-btn:hover img {
+            transform: scale(1.02);
+            filter: brightness(0.75);
+        }
+
+.cert-thumb-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text-primary);
+    background: rgba(5, 5, 5, 0.45);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.cert-thumb-btn:hover .cert-thumb-overlay {
+    opacity: 1;
+}
+
+/* Kỹ năng đạt được trên thẻ chứng chỉ */
+.cert-skills-block {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 2px;
+}
+
+.cert-skills-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+}
+
+.cert-skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.skill-chip {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    color: var(--accent-blue);
+    background: rgba(90, 169, 255, 0.08);
+    border: 1px solid rgba(90, 169, 255, 0.28);
+}
+
 .cert-actions {
     width: 100%;
     margin-top: auto;
-    padding-top: 12px;
+    padding-top: 14px;
     border-top: 1px solid var(--border-color);
     display: flex;
     flex-wrap: wrap;
@@ -1387,18 +1520,48 @@ img {
     justify-content: space-between;
 }
 
-.cert-verify-link {
+.cert-verify-btn-primary {
+    flex: 1;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
     font-family: var(--font-mono);
-    font-size: 0.76rem;
-    color: var(--text-secondary);
-    transition: color var(--transition-fast);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--bg-color);
+    background: var(--led-color);
+    border: 1px solid var(--led-color);
+    border-radius: var(--radius-sm);
+    transition: background var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
 }
 
-    .cert-verify-link:hover {
-        color: var(--text-primary);
+    .cert-verify-btn-primary:hover {
+        background: #ffffff;
+        box-shadow: var(--led-glow-sm);
+        transform: translateY(-1px);
+    }
+
+.cert-zoom-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-primary);
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.04);
+    cursor: pointer;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+}
+
+    .cert-zoom-btn:hover {
+        border-color: var(--led-color);
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: var(--led-glow-sm);
     }
 
 .cert-view-btn {

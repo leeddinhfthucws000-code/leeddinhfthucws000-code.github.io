@@ -544,6 +544,7 @@ function initCertLightbox() {
             issuer: btn.dataset.certIssuer || '',
             holder: btn.dataset.certHolder || 'Le Dinh Thuc (ZaborAn)',
             src: btn.dataset.certSrc || '',
+            pdf: btn.dataset.certPdf || '',
             verify: btn.dataset.certVerify || '',
             desc: btn.dataset.certDesc || ''
         };
@@ -560,11 +561,12 @@ function initCertLightbox() {
         titleEl.textContent = data.title;
         bodyEl.innerHTML = '';
 
+        var openTarget = data.pdf || data.src;
         if (!data.src) {
             renderFallbackCard(data);
         } else if (data.src.toLowerCase().endsWith('.pdf')) {
             if (newTabLink) {
-                newTabLink.href = data.src;
+                newTabLink.href = openTarget;
                 newTabLink.hidden = false;
             }
             var frame = document.createElement('iframe');
@@ -574,7 +576,7 @@ function initCertLightbox() {
             bodyEl.appendChild(frame);
         } else {
             if (newTabLink) {
-                newTabLink.href = data.src;
+                newTabLink.href = openTarget;
                 newTabLink.hidden = false;
             }
             var img = document.createElement('img');
