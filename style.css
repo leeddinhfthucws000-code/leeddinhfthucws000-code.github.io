@@ -126,14 +126,12 @@ img {
 
 
 /* ================================================================== */
-/*  4. BỘ LỌC LOGO (assets/logo.png) CHO CẢ 3 VỊ TRÍ                   */
-/*  Đảo ngược nền trắng -> đen, nét đen -> trắng rồi hòa vào nền đen   */
+/*  4. HIỂN THỊ LOGO TRONG SUỐT (assets/logo.png) CHO CẢ 3 VỊ TRÍ      */
 /* ================================================================== */
 .brand-logo,
 .hero-avatar img,
 #floating-logo img {
-    filter: invert(1) contrast(1.25);
-    mix-blend-mode: screen;
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.14));
 }
 
 
